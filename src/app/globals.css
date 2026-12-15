@@ -43,6 +43,7 @@
   --color-highlight-strong: var(--highlight-strong);
   --shadow-pixel: 4px 4px 0 var(--pixel-shadow);
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
+  --animate-blink: blink 1s steps(1) infinite;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -54,6 +55,13 @@
   --color-teal-light: #2dd4bf;
   --color-teal: #0d9488;
   --color-teal-dark: #0f766e;
+
+  /* On/off blink of a text cursor, like the one in a terminal */
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 body {
