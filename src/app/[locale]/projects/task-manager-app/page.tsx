@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
-import { Archivo } from 'next/font/google'
 import { getTranslations } from 'next-intl/server'
 import AppLink from '@/components/ui/AppLink'
 import Card from '@/components/ui/Card'
 import TaskAppDemo from '@/components/demos/task-manager/TaskAppDemo'
 import TechBadge from '@/components/ui/TechBadge'
 import { PROJECTS } from '@/data/projects'
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['400', '600', '800'],
-  variable: '--font-archivo',
-})
+import { archivo } from '@/fonts/archivo'
 
 // Same entry as the project card on the home page, which links to this demo
 const project = PROJECTS.find((p) => p.links?.some((link) => link.href === '/projects/task-manager-app'))
