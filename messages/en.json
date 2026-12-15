@@ -93,5 +93,8 @@
     "try_title": "Try it",
     "try_body": "Tap Log in, then follow the tutorial. Drag tasks left and right, tap one to edit it, and use the sun icon to switch themes.",
     "code": "View the code on GitHub →"
+  },
+  "mascot": {
+    "label": "Site mascot: a face between two curly braces"
   }
 }

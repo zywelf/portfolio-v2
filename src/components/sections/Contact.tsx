@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react'
 import Section from '../layout/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
+import Mascot from '../ui/Mascot'
 import FormField from '../ui/FormField'
 import { PIXEL_BUTTON } from '../ui/styles'
 import { useContactForm } from '@/hooks/useContactForm'
@@ -77,8 +78,10 @@ export default function Contact() {
           </form>
         </Card>
 
-        {/* Empty space kept for the mascot, added later on its own branch. Desktop only: under the form it looks like a hole */}
-        <div aria-hidden="true" className="hidden h-72 w-60 shrink-0 lg:block" />
+        {/* The space above the mascot is kept for its speech bubble */}
+        <div className="flex h-72 w-60 shrink-0 items-end justify-center">
+          <Mascot className="w-48" />
+        </div>
       </div>
     </Section>
   )

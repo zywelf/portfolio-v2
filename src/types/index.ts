@@ -44,3 +44,5 @@ export type Project = {
   githubUrl: string
   links?: ProjectLink[]
 }
+
+export type MascotMood = 'idle' | 'thinking' | 'happy' | 'skeptical' | 'sad' | 'ironic' | 'sleepy'

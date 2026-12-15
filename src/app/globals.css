@@ -50,7 +50,22 @@
   --animate-brace: brace 5s step-end infinite;
   --animate-brace-fast: brace-fast 0.6s step-end infinite;
   --animate-wipe: wipe 0.45s steps(5) both;
+  --animate-float: float 2.4s ease-in-out infinite;
+  --animate-float-shadow: float-shadow 2.4s steps(3) infinite;
+  --animate-look: look 4.8s step-end infinite;
+  --animate-eyes-closed: eyes-closed 4.8s step-end infinite;
   --animate-rise: rise 0.6s 0.45s both;
+  /* Mascot: one brace color per mood, the same in both themes. The face changes with the theme, see :root and .dark */
+  --color-mascot-idle: --theme(--color-orange-300);
+  --color-mascot-thinking: --theme(--color-cyan-400);
+  --color-mascot-happy: --theme(--color-lime-300);
+  --color-mascot-skeptical: --theme(--color-orange-400);
+  --color-mascot-sad: --theme(--color-slate-400);
+  --color-mascot-ironic: --theme(--color-purple-400);
+  --color-mascot-sleepy: --theme(--color-yellow-800);
+  --color-mascot-face: var(--mascot-face);
+  --color-mascot-detail: var(--mascot-detail);
+  --color-mascot-outline: --theme(--color-zinc-900);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -104,6 +119,51 @@
   @keyframes wipe {
     to {
       transform: scaleY(0);
+    }
+  }
+
+  /* Mascot floating by one pixel of its drawing (1 of 32), while the shadow below gets smaller */
+  @keyframes float {
+    50% {
+      transform: translateY(-3.125%);
+    }
+  }
+  @keyframes float-shadow {
+    50% {
+      transform: scaleX(0.75);
+      opacity: 0.35;
+    }
+  }
+
+  /*
+    Calm eyes of the mascot: they look right, then left, then blink.
+    Inside the drawing 1px is one pixel of the mascot. While the open eyes hide, the closed ones show.
+  */
+  @keyframes look {
+    0%,
+    40%,
+    70%,
+    93% {
+      transform: none;
+      opacity: 1;
+    }
+    25% {
+      transform: translateX(1px);
+    }
+    55% {
+      transform: translateX(-1px);
+    }
+    90% {
+      opacity: 0;
+    }
+  }
+  @keyframes eyes-closed {
+    0%,
+    93% {
+      opacity: 0;
+    }
+    90% {
+      opacity: 1;
     }
   }
 
@@ -164,6 +224,8 @@ body {
   --highlight: --theme(--color-yellow-800);
   --highlight-strong: --theme(--color-yellow-900);
   --pixel-shadow: --theme(--color-zinc-900);
+  --mascot-face: --theme(--color-zinc-900);
+  --mascot-detail: --theme(--color-zinc-500);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -202,6 +264,8 @@ body {
   --highlight: --theme(--color-orange-300);
   --highlight-strong: --theme(--color-orange-200);
   --pixel-shadow: --theme(--color-black);
+  --mascot-face: --theme(--color-zinc-100);
+  --mascot-detail: --theme(--color-zinc-300);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
