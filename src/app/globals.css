@@ -231,6 +231,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+  Language switch (LanguageTyping): letters still to be typed are invisible, the next one is an amber block.
+  Example, halfway through: "Vedi i mi█"
+*/
+::highlight(untyped) {
+  color: transparent;
+}
+::highlight(typing-cursor) {
+  color: transparent;
+  background-color: var(--highlight);
+}
+
 /* Theme switch cross-fade (triggered by ThemeToggle via document.startViewTransition) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

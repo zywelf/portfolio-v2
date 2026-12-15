@@ -1,3 +1,4 @@
+import LanguageTyping from '@/components/layout/LanguageTyping'
 import PixelWipe from '@/components/layout/PixelWipe'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { Jersey_10, JetBrains_Mono } from 'next/font/google'
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <PixelWipe />
+        <LanguageTyping />
         <Analytics />
         <SpeedInsights />
         <ThemeProvider>{children}</ThemeProvider>
