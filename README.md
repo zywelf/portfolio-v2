@@ -128,4 +128,4 @@ I'm Zywel, a full stack developer in Italy, moving towards AI. The easiest way t
 
 ## License
 
-MIT
+[MIT](LICENSE)
