@@ -1,8 +1,10 @@
 import { cn } from '@/lib/utils'
 
-// The border turns amber with a hard shadow while typing, and red when the field has an error
+// The border turns amber with a hard shadow while typing, and red when the field has an error.
+// inset-shadow-fill paints over the color that browsers give to fields they can fill in for you.
+// Example: without it, name and email can turn green or blue while the message stays dark.
 const INPUT_CLASSNAME =
-  'min-h-11 w-full border-2 border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:shadow-pixel focus:shadow-primary aria-invalid:border-destructive'
+  'min-h-11 w-full border-2 border-border bg-card px-3 py-2.5 text-sm text-foreground inset-shadow-fill outline-none focus:border-primary focus:shadow-pixel focus:shadow-primary aria-invalid:border-destructive'
 
 type FormFieldProps = {
   id: string
