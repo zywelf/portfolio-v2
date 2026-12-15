@@ -43,6 +43,8 @@
   --color-highlight-strong: var(--highlight-strong);
   --shadow-pixel: 4px 4px 0 var(--pixel-shadow);
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
+  /* Fills a whole box from the inside with the card color */
+  --inset-shadow-fill: inset 0 0 0 10rem var(--card);
   --animate-blink: blink 1s steps(1) infinite;
   --animate-level-fill: level-fill 5s infinite;
   --animate-brace: brace 5s step-end infinite;
