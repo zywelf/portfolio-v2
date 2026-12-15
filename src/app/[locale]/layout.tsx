@@ -13,22 +13,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
   const isIT = locale === 'it'
+  // Shown by Google and in the preview of shared links
+  const description = isIT
+    ? 'Full Stack Developer con React, Next.js e Django, ora al lavoro su applicazioni AI: ricerca semantica e RAG.'
+    : 'Full Stack Developer working with React, Next.js and Django, now building AI applications: semantic search and RAG.'
 
   return {
     metadataBase: new URL(SITE_URL),
     title: 'Zywel Fankam | Full Stack Developer',
-    description: isIT
-      ? 'Full Stack Developer specializzato in React, Next.js e Django. Dal Frontend al Backend, dal pixel al server.'
-      : 'Full Stack Developer specialized in React, Next.js and Django. Front to back, pixel to server.',
-    keywords: isIT
-      ? ['Full Stack Developer', 'React', 'Next.js', 'TypeScript', 'Django', 'Portfolio']
-      : ['Full Stack Developer', 'React', 'Next.js', 'TypeScript', 'Django', 'Portfolio'],
+    description,
+    keywords: [
+      'Full Stack Developer',
+      'AI Engineering',
+      'RAG',
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Django',
+      'Python',
+      'Portfolio',
+    ],
     authors: [{ name: 'Zywel Fankam' }],
     openGraph: {
       title: 'Zywel Fankam | Full Stack Developer',
-      description: isIT
-        ? 'Full Stack Developer specializzato in React, Next.js e Django.'
-        : 'Full Stack Developer specialized in React, Next.js and Django.',
+      description,
       url: `/${locale}`,
       siteName: 'Zywel Fankam Portfolio',
       locale: locale,
@@ -37,9 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: 'Zywel Fankam | Full Stack Developer',
-      description: isIT
-        ? 'Full Stack Developer specializzato in React, Next.js e Django.'
-        : 'Full Stack Developer specialized in React, Next.js and Django.',
+      description,
     },
   }
 }

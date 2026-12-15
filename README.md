@@ -4,7 +4,7 @@ Personal portfolio built with Next.js 14 App Router, TypeScript, Tailwind CSS v4
 
 ## 🔗 Live
 
-[zywel.vercel.app](https://portfolio-v2-three-bay-23.vercel.app)
+[zywelfankam.vercel.app](https://zywelfankam.vercel.app)
 
 ## Tech Stack
 
