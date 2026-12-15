@@ -9,34 +9,31 @@ export default function Experience() {
   const t = useTranslations('experience')
 
   return (
-    <Section id="experience">
+    <Section id="experience" className="reveal">
       <SectionTitle>{t('title')}</SectionTitle>
-      <div className="flex flex-col gap-6">
+      {/* The dashed line on the left links the jobs together, like a timeline */}
+      <div className="flex flex-col gap-7 border-l-4 border-dashed border-border pl-4 md:pl-7">
         {EXPERIENCES.map((job) => (
-          <Card key={`job-${job.company}`}>
-            {/* Header — ruolo, azienda, periodo */}
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">{job.role}</h3>
-                <span className="text-teal text-sm">{job.company}</span>
-              </div>
-              <span className="text-muted-foreground md:text-sm text-xs whitespace-nowrap">
+          <Card key={`job-${job.company}`} className="gap-3.5 md:p-6">
+            {/* Role, company and period */}
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h3 className="font-heading text-2xl font-bold text-foreground">
+                {job.role} <span className="whitespace-nowrap text-highlight">@ {job.company}</span>
+              </h3>
+              <span className="border-2 border-border bg-muted px-2 py-1 text-xs whitespace-nowrap text-highlight-strong">
                 {job.duration}
               </span>
             </div>
 
             {/* Bullet points */}
-            <ul className="flex flex-col gap-2">
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
               {(t.raw(job.description) as string[]).map((bullet) => (
-                <li key={bullet} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-teal mt-1 shrink-0">▹</span>
-                  <span className="flex-1">{bullet}</span>
-                </li>
+                <li key={bullet}>{bullet}</li>
               ))}
             </ul>
 
-            {/* Tecnologie */}
-            <div className="flex flex-wrap gap-2 mt-2">
+            {/* Technologies */}
+            <div className="flex flex-wrap gap-2">
               {job.technologies.map((item) => (
                 <TechBadge key={item.name} icon={item.icon} name={item.name} />
               ))}
