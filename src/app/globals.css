@@ -44,6 +44,7 @@
   --shadow-pixel: 4px 4px 0 var(--pixel-shadow);
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
   --animate-blink: blink 1s steps(1) infinite;
+  --animate-level-fill: level-fill 5s infinite;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -60,6 +61,21 @@
   @keyframes blink {
     50% {
       opacity: 0;
+    }
+  }
+
+  /*
+    Language bars: uncovers 5 squares in 5 jumps, waits, then starts again.
+    Example: one square every 0.4s for 2 seconds, then the full bar stays for 3 seconds.
+  */
+  @keyframes level-fill {
+    0% {
+      clip-path: inset(0 100% 0 0);
+      animation-timing-function: steps(5);
+    }
+    40%,
+    100% {
+      clip-path: inset(0);
     }
   }
 }
