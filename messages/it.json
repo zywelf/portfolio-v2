@@ -83,6 +83,9 @@
       "invalidEmail": "Email non valida"
     }
   },
+  "footer": {
+    "made_with": "fatto con <braces></braces> e tanto caffè"
+  },
   "task_manager_demo": {
     "back": "Torna ai progetti",
     "kicker": "App mobile · React Native",

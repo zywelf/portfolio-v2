@@ -83,6 +83,9 @@
       "invalidEmail": "Invalid email"
     }
   },
+  "footer": {
+    "made_with": "made with <braces></braces> and lots of coffee"
+  },
   "task_manager_demo": {
     "back": "Back to projects",
     "kicker": "Mobile app · React Native",
