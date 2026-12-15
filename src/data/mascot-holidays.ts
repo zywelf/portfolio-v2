@@ -38,7 +38,7 @@ const CONFETTI_COLORS = {
 const SWAY = '[--brace:1px] motion-safe:animate-nudge'
 
 // How the mascot dresses on each holiday. The face always follows the mood, the holiday only adds to it
-export const MASCOT_OUTFITS: Partial<Record<MascotHoliday, Outfit>> = {
+export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
   newYear: {
     left: 'fill-mascot-new-year',
     right: 'fill-mascot-new-year',
@@ -353,6 +353,214 @@ export const MASCOT_OUTFITS: Partial<Record<MascotHoliday, Outfit>> = {
       rows: ['', '', '................s'],
       colors: { s: 'fill-red-200' },
       moves: { s: 'motion-safe:animate-shine-around' },
+    },
+  },
+  labourDay: {
+    left: 'fill-mascot-labour-day',
+    right: 'fill-mascot-labour-day',
+    // Safety helmet: h = shell, b = brim
+    accessory: {
+      rows: [
+        '',
+        '',
+        '',
+        '',
+        '............hhhhhhhh',
+        '...........hhhhhhhhhh',
+        '...........hhhhhhhhhh',
+        '...........hhhhhhhhhh',
+        '.........bbbbbbbbbbbbbb',
+      ],
+      colors: { h: 'fill-yellow-300', b: 'fill-amber-400' },
+    },
+    // A light that slides over the helmet
+    details: {
+      rows: ['', '', '', '', '', '.............s', '.............s'],
+      colors: { s: 'fill-zinc-100' },
+      moves: { s: 'motion-safe:animate-shine-across' },
+    },
+  },
+  republicDay: {
+    left: 'fill-mascot-republic-day-left',
+    right: 'fill-mascot-republic-day-right',
+    // Colored smoke of the Italian air show: green, white and red.
+    // It is 10 pixels wider than the square, so it can slide to the left without showing where it ends
+    accessory: {
+      rows: [
+        '',
+        'gg.....ggggg.....ggggg.....ggggg.....ggggg',
+        'wwgggggwwwwwgggggwwwwwgggggwwwwwgggggwwwww',
+        'rrwwwwwrrrrrwwwwwrrrrrwwwwwrrrrrwwwwwrrrrr',
+        '..rrrrr.....rrrrr.....rrrrr.....rrrrr',
+      ],
+      colors: { g: 'fill-green-600', w: 'fill-zinc-100', r: 'fill-red-600' },
+      moves: {
+        g: 'motion-safe:animate-trail',
+        w: 'motion-safe:animate-trail',
+        r: 'motion-safe:animate-trail',
+      },
+    },
+  },
+  ferragosto: {
+    left: 'fill-mascot-ferragosto-left',
+    right: 'fill-mascot-ferragosto-right',
+    // Sun: s = disc, r = rays. Sunglasses: f = frame, l = lenses
+    accessory: {
+      rows: [
+        '',
+        '........................r....r',
+        '.........................ssss',
+        '.........................ssss',
+        '.........................ssss',
+        '.........................ssss',
+        '........................r....r',
+        '',
+        '',
+        '',
+        '..........ffffffffffff',
+        '..........fflllffflllf',
+        '..........fllllffllllf',
+        '..........fllllffllllf',
+        '..........ffffffffffff',
+      ],
+      colors: { s: 'fill-yellow-300', r: 'fill-amber-400', f: 'fill-zinc-300', l: 'fill-zinc-800' },
+      moves: { r: 'motion-safe:animate-rays' },
+    },
+  },
+  programmersDay: {
+    left: 'fill-mascot-programmers-day',
+    right: 'fill-mascot-programmers-day',
+    // Cup: w = china, c = coffee
+    accessory: {
+      rows: [
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '.............wcccw',
+        '.............wwwwww',
+        '.............wwwww.w',
+        '.............wwwwww',
+        '.............wwwww',
+      ],
+      colors: { w: 'fill-zinc-100', c: 'fill-yellow-900' },
+    },
+    // Steam going up
+    details: {
+      rows: [
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '...............s',
+        '..............s',
+        '...............s',
+      ],
+      colors: { s: 'fill-mascot-detail' },
+      moves: { s: 'motion-safe:animate-snore' },
+    },
+  },
+  halloween: {
+    left: 'fill-mascot-halloween-left',
+    right: 'fill-mascot-halloween-right',
+    // Pumpkin: p = skin, d = dark lines, s = stem. Bat: b = body, u = wings up, n = wings down
+    accessory: {
+      rows: [
+        '',
+        '...............ss',
+        '...............ss',
+        '............pppppppp...uu...uu',
+        '...........ppdppppdpp...bbbbb',
+        '...........ppdppppdpp..nn.b.nn',
+        '...........ppdppppdpp',
+        '...........ppdppppdpp',
+        '...........pppppppppp',
+      ],
+      colors: {
+        p: 'fill-orange-400',
+        d: 'fill-amber-700',
+        s: 'fill-green-600',
+        u: 'fill-violet-500',
+        n: 'fill-violet-500',
+        b: 'fill-violet-500',
+      },
+      moves: { u: 'motion-safe:animate-wings-up', n: 'opacity-0 motion-safe:animate-wings-down' },
+    },
+  },
+  birthday: {
+    left: 'fill-mascot-birthday-left',
+    right: 'fill-mascot-birthday-right',
+    // Candle: c = wax, k = pink stripes, f = flame, t = its tip.
+    // Left balloon: l, with h = light and s = string. Right balloon: r, with p = light and q = string
+    accessory: {
+      rows: [
+        '',
+        '................t',
+        '...............ff',
+        '...............ff........rrrr',
+        '...............cc........rprr',
+        '...............kc........rrrr',
+        '..llll.........cc........rrrr',
+        '..lhll.........ck........rrrr',
+        '..llll.........cc.........q',
+        '..llll.....................q',
+        '..llll....................q',
+        '....s......................q',
+        '...s',
+      ],
+      colors: {
+        c: 'fill-zinc-100',
+        k: 'fill-pink-300',
+        f: 'fill-amber-400',
+        t: 'fill-orange-400',
+        s: 'fill-zinc-300',
+        l: 'fill-sky-400',
+        h: 'fill-zinc-100',
+        q: 'fill-zinc-300',
+        r: 'fill-red-600',
+        p: 'fill-pink-300',
+      },
+      moves: {
+        t: '[--brace:-1px] motion-safe:animate-nudge-fast',
+        s: 'motion-safe:animate-sag',
+        l: 'motion-safe:animate-sag',
+        h: 'motion-safe:animate-sag',
+        q: 'motion-safe:animate-float-against',
+        r: 'motion-safe:animate-float-against',
+        p: 'motion-safe:animate-float-against',
+      },
     },
   },
   christmas: {

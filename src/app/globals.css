@@ -74,6 +74,11 @@
   --animate-beat: beat 1.6s step-end infinite;
   --animate-float-against: float-against 2.4s ease-in-out infinite;
   --animate-shine-around: shine-around 2.4s step-end infinite;
+  --animate-shine-across: shine-across 4.8s step-end infinite;
+  --animate-trail: trail 2.4s steps(10) infinite;
+  --animate-rays: blink 2.4s steps(1) infinite;
+  --animate-wings-up: blink 0.8s steps(1) infinite;
+  --animate-wings-down: blink-opposite 0.8s steps(1) infinite;
   --animate-fall: fall 9.6s steps(32) infinite;
   --animate-look: look 4.8s step-end infinite;
   --animate-eyes-closed: eyes-closed 4.8s step-end infinite;
@@ -98,6 +103,16 @@
   --color-mascot-easter-right: --theme(--color-emerald-300);
   --color-mascot-liberation-left: --theme(--color-green-600);
   --color-mascot-liberation-right: --theme(--color-red-600);
+  --color-mascot-labour-day: --theme(--color-blue-500);
+  --color-mascot-republic-day-left: --theme(--color-green-600);
+  --color-mascot-republic-day-right: --theme(--color-red-600);
+  --color-mascot-ferragosto-left: --theme(--color-orange-400);
+  --color-mascot-ferragosto-right: --theme(--color-sky-400);
+  --color-mascot-programmers-day: --theme(--color-green-400);
+  --color-mascot-halloween-left: --theme(--color-orange-400);
+  --color-mascot-halloween-right: --theme(--color-violet-500);
+  --color-mascot-birthday-left: --theme(--color-amber-400);
+  --color-mascot-birthday-right: --theme(--color-pink-300);
   --color-mascot-christmas-left: --theme(--color-red-600);
   --color-mascot-christmas-right: --theme(--color-green-600);
   --color-mascot-face: var(--mascot-face);
@@ -377,6 +392,45 @@
     }
     87.5% {
       transform: translate(-2px, 0);
+    }
+  }
+
+  /* A light that crosses the helmet, disappears at the end and starts again after a pause */
+  @keyframes shine-across {
+    50% {
+      transform: translateX(1px);
+    }
+    54% {
+      transform: translateX(2px);
+    }
+    58% {
+      transform: translateX(3px);
+    }
+    62% {
+      transform: translateX(4px);
+    }
+    66% {
+      transform: translateX(5px);
+    }
+    70% {
+      transform: translateX(6px);
+    }
+    74% {
+      opacity: 0;
+    }
+  }
+
+  /* Colored smoke sliding to the left. The wave repeats every 10 pixels, so the jump back is not visible */
+  @keyframes trail {
+    to {
+      transform: translateX(-10px);
+    }
+  }
+
+  /* Shows up when blink hides, so two drawings can take turns. Example: the wings of the bat, up and down */
+  @keyframes blink-opposite {
+    50% {
+      opacity: 1;
     }
   }
 
