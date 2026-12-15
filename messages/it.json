@@ -95,6 +95,11 @@
     "code": "Guarda il codice su GitHub →"
   },
   "mascot": {
-    "label": "Mascotte del sito: una faccia tra due parentesi graffe"
+    "label": "Mascotte del sito: una faccia tra due parentesi graffe",
+    "greeting": {
+      "hero": "Fai pure un giro. Io resto qui a guardarti.",
+      "contact": "Scrivigli pure, non morde. Io nemmeno."
+    },
+    "languageChanged": "Parlo anche italiano. Modestamente."
   }
 }

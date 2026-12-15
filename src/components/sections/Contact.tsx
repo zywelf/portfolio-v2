@@ -80,7 +80,7 @@ export default function Contact() {
 
         {/* The space above the mascot is kept for its speech bubble */}
         <div className="flex h-72 w-60 shrink-0 items-end justify-center">
-          <Mascot className="w-48" />
+          <Mascot place="contact" className="w-48" />
         </div>
       </div>
     </Section>

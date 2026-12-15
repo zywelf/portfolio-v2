@@ -43,6 +43,10 @@
   --color-highlight-strong: var(--highlight-strong);
   --shadow-pixel: 4px 4px 0 var(--pixel-shadow);
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
+  /* Edge of the speech bubble: one strip per side, so the four corners stay cut like pixels */
+  --shadow-bubble:
+    0 -4px 0 var(--bubble-edge), 0 4px 0 var(--bubble-edge), -4px 0 0 var(--bubble-edge),
+    4px 0 0 var(--bubble-edge);
   /* Fills a whole box from the inside with the card color */
   --inset-shadow-fill: inset 0 0 0 10rem var(--card);
   --animate-blink: blink 1s steps(1) infinite;
@@ -66,6 +70,9 @@
   --color-mascot-face: var(--mascot-face);
   --color-mascot-detail: var(--mascot-detail);
   --color-mascot-outline: --theme(--color-zinc-900);
+  --color-bubble: var(--bubble);
+  --color-bubble-edge: var(--bubble-edge);
+  --color-bubble-foreground: --theme(--color-zinc-900);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -226,6 +233,8 @@ body {
   --pixel-shadow: --theme(--color-zinc-900);
   --mascot-face: --theme(--color-zinc-900);
   --mascot-detail: --theme(--color-zinc-500);
+  --bubble: --theme(--color-white);
+  --bubble-edge: --theme(--color-zinc-900);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -266,6 +275,8 @@ body {
   --pixel-shadow: --theme(--color-black);
   --mascot-face: --theme(--color-zinc-100);
   --mascot-detail: --theme(--color-zinc-300);
+  --bubble: --theme(--color-zinc-100);
+  --bubble-edge: --theme(--color-zinc-100);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

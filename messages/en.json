@@ -95,6 +95,11 @@
     "code": "View the code on GitHub →"
   },
   "mascot": {
-    "label": "Site mascot: a face between two curly braces"
+    "label": "Site mascot: a face between two curly braces",
+    "greeting": {
+      "hero": "Take a look around. I'll be here, watching.",
+      "contact": "Go ahead, write. Zywel doesn't bite. Neither do I."
+    },
+    "languageChanged": "I speak English too. No big deal."
   }
 }

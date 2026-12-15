@@ -33,7 +33,7 @@ export default function Hero() {
 
       {/* The space above the mascot is kept for its speech bubble */}
       <div className="mx-auto flex h-88 items-end md:h-104">
-        <Mascot className="w-64 md:w-80" />
+        <Mascot place="hero" className="w-64 md:w-80" />
       </div>
     </Section>
   )
