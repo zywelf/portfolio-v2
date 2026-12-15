@@ -71,6 +71,9 @@
   --animate-before-wink: before-wink 2.4s step-end infinite;
   --animate-snore: snore 4.8s step-end infinite;
   --animate-peek: peek 4.8s step-end infinite;
+  --animate-beat: beat 1.6s step-end infinite;
+  --animate-float-against: float-against 2.4s ease-in-out infinite;
+  --animate-shine-around: shine-around 2.4s step-end infinite;
   --animate-fall: fall 9.6s steps(32) infinite;
   --animate-look: look 4.8s step-end infinite;
   --animate-eyes-closed: eyes-closed 4.8s step-end infinite;
@@ -86,6 +89,15 @@
   /* Mascot on holidays: left and right brace */
   --color-mascot-new-year: --theme(--color-amber-400);
   --color-mascot-epiphany: --theme(--color-yellow-700);
+  --color-mascot-valentine-left: --theme(--color-pink-300);
+  --color-mascot-valentine-right: --theme(--color-red-600);
+  --color-mascot-womens-day-left: --theme(--color-yellow-300);
+  --color-mascot-womens-day-right: --theme(--color-green-600);
+  --color-mascot-pi-day: --theme(--color-sky-400);
+  --color-mascot-easter-left: --theme(--color-violet-300);
+  --color-mascot-easter-right: --theme(--color-emerald-300);
+  --color-mascot-liberation-left: --theme(--color-green-600);
+  --color-mascot-liberation-right: --theme(--color-red-600);
   --color-mascot-christmas-left: --theme(--color-red-600);
   --color-mascot-christmas-right: --theme(--color-green-600);
   --color-mascot-face: var(--mascot-face);
@@ -316,6 +328,55 @@
     56%,
     68% {
       opacity: 1;
+    }
+  }
+
+  /* Heart of Valentine's Day: two quick beats, then a pause */
+  @keyframes beat {
+    0%,
+    20%,
+    50% {
+      opacity: 0;
+    }
+    10%,
+    30% {
+      opacity: 1;
+    }
+  }
+
+  /* Opposite of float: down while the mascot goes up */
+  @keyframes float-against {
+    0%,
+    100% {
+      transform: translateY(-1px);
+    }
+    50% {
+      transform: translateY(1px);
+    }
+  }
+
+  /* A pixel of light going around the cockade, clockwise */
+  @keyframes shine-around {
+    12.5% {
+      transform: translate(1px, 1px);
+    }
+    25% {
+      transform: translate(1px, 3px);
+    }
+    37.5% {
+      transform: translate(0, 4px);
+    }
+    50% {
+      transform: translate(-2px, 4px);
+    }
+    62.5% {
+      transform: translate(-3px, 3px);
+    }
+    75% {
+      transform: translate(-3px, 1px);
+    }
+    87.5% {
+      transform: translate(-2px, 0);
     }
   }
 

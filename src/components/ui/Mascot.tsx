@@ -113,19 +113,13 @@ function BraceBlocks({ rows, brace, colors }: { rows: string[]; brace: string; c
 }
 
 // Something worn on a holiday. It is drawn on the whole square, so it starts from its corner
-function Accessory({ layer }: { layer?: Layer }) {
+function Accessory({ layer, outline = 'fill-mascot-outline' }: { layer?: Layer; outline?: string }) {
   if (!layer) return null
   const parts = drawPixels(layer.rows)
   return (
     <g transform="translate(-3 -4)">
       {Object.entries(layer.colors).map(([char, color]) => (
-        <Part
-          key={char}
-          part={parts[char]}
-          color={color}
-          outline="fill-mascot-outline"
-          className={layer.moves?.[char]}
-        />
+        <Part key={char} part={parts[char]} color={color} outline={outline} className={layer.moves?.[char]} />
       ))}
     </g>
   )
@@ -227,6 +221,7 @@ export default function Mascot({ place, className }: MascotProps) {
           <Part part={extras['o']} {...eyes} className={cn('opacity-0', moves.extra)} />
           <Part part={extras['t']} color="fill-mascot-tear" className={cn('opacity-0', moves.extra)} />
           <Accessory layer={outfit?.accessory} />
+          <Accessory layer={outfit?.details} outline="hidden" />
         </svg>
         <svg
           aria-hidden="true"
