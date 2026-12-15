@@ -1,1 +1,1 @@
-export const SITE_URL = 'https://portfolio-v2-three-bay-23.vercel.app'
+export const SITE_URL = 'https://zywelfankam.vercel.app'
