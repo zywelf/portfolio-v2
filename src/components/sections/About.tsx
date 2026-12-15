@@ -31,7 +31,8 @@ export default function About() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-5 lg:w-75">
+        {/* Phone: one under the other. Tablet: side by side. Desktop: column on the right */}
+        <div className="grid gap-5 md:grid-cols-2 lg:w-75 lg:grid-cols-1 lg:content-start">
           {/* Languages */}
           <Card>
             <h3 className={CARD_TITLE_CLASS}>{t('languages_title')}</h3>
