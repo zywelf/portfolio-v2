@@ -2,6 +2,7 @@
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { NavItem } from '@/types'
+import Logo from './Logo'
 import MobileMenu from './MobileMenu'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
@@ -29,34 +30,35 @@ const navItems: NavItem[] = [
   },
 ]
 
+const NAV_LINK_CLASS =
+  'border-b-2 border-transparent px-1 py-2.5 text-sm text-foreground hover:border-primary hover:text-highlight'
+
 export default function Navbar() {
   const t = useTranslations('nav')
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-3 rounded-md backdrop-blur-md bg-background/70 border dark:border-white/10 border-black/10 shadow-lg w-auto gap-12">
-      <span className="text-foreground font-semibold tracking-tight">
-        Zywel<span className="text-teal-light">.</span>
-      </span>
+    // z-60 keeps the bar above the phone menu and its backdrop (both z-50)
+    <header className="sticky top-0 z-60 border-b-2 border-border bg-background">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-6 py-3">
+        <Logo />
 
-      <div className="md:flex hidden items-center gap-8">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {t(item.title)}
-          </Link>
-        ))}
-      </div>
+        {/* Phone: hidden. Tablet: second row, full width. Desktop: same row as the logo */}
+        <div className="order-last hidden basis-full flex-wrap justify-center gap-x-7 gap-y-1 border-t-2 border-border pt-1 md:flex lg:order-none lg:grow lg:basis-auto lg:gap-x-5 lg:border-t-0 lg:pt-0">
+          {navItems.map((item) => (
+            <Link key={item.href} href={item.href} className={NAV_LINK_CLASS}>
+              {t(item.title)}
+            </Link>
+          ))}
+        </div>
 
-      <div className="md:flex hidden items-center gap-3">
-        <LanguageToggle className="hover:text-foreground" />
-        <ThemeToggle className="hover:text-foreground" />
-      </div>
-      <div className="md:hidden flex items-center">
-        <MobileMenu navItems={navItems} />
-      </div>
-    </nav>
+        <div className="ml-auto flex gap-2">
+          <LanguageToggle className="bg-card px-2.5 text-xs text-foreground md:px-3.5 md:text-sm" />
+          <ThemeToggle className="bg-card px-3 text-foreground" />
+          <div className="flex md:hidden">
+            <MobileMenu navItems={navItems} linkClassName={NAV_LINK_CLASS} />
+          </div>
+        </div>
+      </nav>
+    </header>
   )
 }
