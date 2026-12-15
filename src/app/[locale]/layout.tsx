@@ -1,8 +1,10 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { Metadata } from 'next'
+import { connection } from 'next/server'
 import { HtmlLangSync } from '@/components/layout/HtmlLangSync'
 import MascotProvider from '@/components/layout/MascotProvider'
+import { getHoliday } from '@/lib/holidays'
 import { SITE_URL } from '@/lib/site'
 
 type Props = {
@@ -52,13 +54,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
+  // The page must be made when somebody visits it, not once at build time, or the holiday would be stuck
+  await connection()
+  const holiday = getHoliday(new Date())
   const messages = await getMessages()
   const { locale } = await params
 
   return (
     <NextIntlClientProvider messages={messages}>
       <HtmlLangSync locale={locale} />
-      <MascotProvider>{children}</MascotProvider>
+      <MascotProvider holiday={holiday}>{children}</MascotProvider>
     </NextIntlClientProvider>
   )
 }

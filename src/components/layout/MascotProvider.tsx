@@ -1,8 +1,9 @@
 'use client'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { getSwitchedLanguage, setSwitchedLanguage } from '@/lib/language-switch'
-import type { MascotMood } from '@/types'
+import type { MascotHoliday, MascotMood } from '@/types'
 import { LETTER_MS } from '../ui/SpeechBubble'
 
 // How long the bubble stays after the last letter, to have time to read it
@@ -13,6 +14,10 @@ const SLEEP_MS = 60_000
 const FACT_MIN_MS = 2 * 60_000
 const FACT_MAX_MS = 5 * 60_000
 const FACT_RETRY_MS = 10_000
+
+// Holiday wishes come out on their own, once per visit, after the pixel curtain is gone
+const WISH_DELAY_MS = 1500
+const WISH_STORAGE_KEY = 'mascot-wish'
 
 const ACTIVITY_EVENTS = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const
 
@@ -26,6 +31,8 @@ type MascotState = {
 }
 
 type MascotContextValue = MascotState & {
+  /** Holiday of today, null on normal days */
+  holiday: MascotHoliday | null
   /** Says something with the calm face. Ignored while the mascot is busy with something else */
   greet: (text: string) => void
   /** Shows a reaction. Example: react('happy') when a message has been sent */
@@ -66,8 +73,14 @@ function isMascotOnScreen() {
   })
 }
 
+type MascotProviderProps = {
+  holiday: MascotHoliday | null
+  children: React.ReactNode
+}
+
 // Decides the mood of the mascot and what it says. Every Mascot in the page shows the same state
-export default function MascotProvider({ children }: { children: React.ReactNode }) {
+export default function MascotProvider({ holiday, children }: MascotProviderProps) {
+  const pathname = usePathname()
   const t = useTranslations('mascot')
   const locale = useLocale()
   const [state, setState] = useState<MascotState>(RESTING)
@@ -117,6 +130,23 @@ export default function MascotProvider({ children }: { children: React.ReactNode
     return () => clearTimeout(start)
   }, [locale, show, t])
 
+  // Holiday wishes. They depend on the page because the demo page has no mascot: there they wait for the home
+  useEffect(() => {
+    if (!holiday) return
+    const start = setTimeout(() => {
+      const { mood, text } = current.current
+      if (mood !== 'idle' || text || !isMascotOnScreen()) return
+      try {
+        if (sessionStorage.getItem(WISH_STORAGE_KEY)) return
+        sessionStorage.setItem(WISH_STORAGE_KEY, holiday)
+      } catch {
+        // Storage can be blocked by the browser: the wishes then come out on every page load
+      }
+      show({ mood: 'idle', text: t(`holiday.${holiday}`) }, RESTING)
+    }, WISH_DELAY_MS)
+    return () => clearTimeout(start)
+  }, [holiday, pathname, show, t])
+
   // Sleep, and wake up as soon as the visitor does something
   useEffect(() => {
     let sleepTimer: ReturnType<typeof setTimeout>
@@ -160,7 +190,7 @@ export default function MascotProvider({ children }: { children: React.ReactNode
     return () => clearTimeout(factTimer)
   }, [show, t])
 
-  const value = useMemo(() => ({ ...state, greet, react }), [state, greet, react])
+  const value = useMemo(() => ({ ...state, holiday, greet, react }), [state, holiday, greet, react])
   // Dots and "Zzz" mean nothing when read out loud
   const isSpoken = state.mood !== 'thinking' && state.mood !== 'sleepy'
 

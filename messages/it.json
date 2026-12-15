@@ -107,6 +107,23 @@
       "sad": "Ops, qualcosa è andato storto.",
       "sleepy": "Zzz…"
     },
+    "holiday": {
+      "newYear": "Buon anno!",
+      "epiphany": "Buona Befana!",
+      "carnival": "Buon Carnevale!",
+      "valentine": "Buon San Valentino!",
+      "womensDay": "Buona festa della donna!",
+      "piDay": "Buon Pi Day! π = 3,14…",
+      "easter": "Buona Pasqua!",
+      "liberation": "Buon 25 Aprile!",
+      "labourDay": "Buon 1° Maggio!",
+      "republicDay": "Buona Festa della Repubblica!",
+      "ferragosto": "Buon Ferragosto!",
+      "programmersDay": "Buona giornata del programmatore!",
+      "halloween": "Buon Halloween!",
+      "birthday": "Oggi è il mio compleanno!",
+      "christmas": "Buon Natale!"
+    },
     "funFacts": [
       "Nel 1947 trovarono un vero \"bug\" dentro un computer: era una falena.",
       "Python prende il nome dai Monty Python, non dal serpente.",

@@ -107,6 +107,23 @@
       "sad": "Oops, something went wrong.",
       "sleepy": "Zzz…"
     },
+    "holiday": {
+      "newYear": "Happy New Year!",
+      "epiphany": "Happy Epiphany!",
+      "carnival": "Happy Carnival!",
+      "valentine": "Happy Valentine's Day!",
+      "womensDay": "Happy Women's Day!",
+      "piDay": "Happy Pi Day! π = 3.14…",
+      "easter": "Happy Easter!",
+      "liberation": "Happy Italian Liberation Day!",
+      "labourDay": "Happy Labour Day!",
+      "republicDay": "Happy Italian Republic Day!",
+      "ferragosto": "Happy Ferragosto, the Italian summer holiday!",
+      "programmersDay": "Happy Programmers' Day!",
+      "halloween": "Happy Halloween!",
+      "birthday": "It's my birthday today!",
+      "christmas": "Merry Christmas!"
+    },
     "funFacts": [
       "In 1947 they found a real \"bug\" inside a computer: it was a moth.",
       "Python is named after Monty Python, not the snake.",

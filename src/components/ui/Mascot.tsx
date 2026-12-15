@@ -1,6 +1,7 @@
 'use client'
 import { useTranslations } from 'next-intl'
 import { MASCOT_DRAWINGS, MASCOT_EXTRAS } from '@/data/mascot'
+import { MASCOT_OUTFITS } from '@/data/mascot-holidays'
 import { drawPixels, type PixelPart } from '@/lib/pixel-art'
 import { cn } from '@/lib/utils'
 import type { MascotMood } from '@/types'
@@ -72,6 +73,16 @@ const MOVES: Record<MascotMood, Partial<Record<string, string>>> = {
   },
 }
 
+// Adds a line of snow on top of both braces: "[" on the left one, "]" on the right one
+function addSnow(rows: string[]) {
+  const snowy = [...rows]
+  for (const [brace, snow] of ['{[', '}]']) {
+    const top = rows.findIndex((row) => row.includes(brace))
+    snowy[top - 1] = [...snowy[top - 1]].map((char, x) => (rows[top][x] === brace ? snow : char)).join('')
+  }
+  return snowy
+}
+
 // On the light theme the face is dark, so a dark outline around it would only make it look swollen
 const FACE_OUTLINE = 'hidden fill-mascot-outline dark:block'
 
@@ -104,11 +115,16 @@ type MascotProps = {
 // Its mood comes from MascotProvider, which also decides when it sleeps or tells a fun fact
 export default function Mascot({ place, className }: MascotProps) {
   const t = useTranslations('mascot')
-  const { mood, text, greet } = useMascot()
-  const parts = drawPixels(MASCOT_DRAWINGS[mood])
+  const { mood, text, holiday, greet } = useMascot()
+  const outfit = holiday ? MASCOT_OUTFITS[holiday] : undefined
+  const drawing = MASCOT_DRAWINGS[mood]
+  const parts = drawPixels(outfit?.snow ? addSnow(drawing) : drawing)
   const extras = drawPixels(MASCOT_EXTRAS[mood] ?? [])
   const moves = MOVES[mood]
-  const sayHello = () => greet(t(`greeting.${place}`))
+  const accessory = drawPixels(outfit?.accessory.rows ?? [])
+  const falling = drawPixels(outfit?.falling?.rows ?? [])
+  // On holidays the first mascot gives its wishes instead of the usual greeting
+  const sayHello = () => greet(holiday && place === 'hero' ? t(`holiday.${holiday}`) : t(`greeting.${place}`))
 
   return (
     <div className={cn('relative', className)}>
@@ -118,8 +134,26 @@ export default function Mascot({ place, className }: MascotProps) {
           key={text}
           text={text}
           isLoop={mood === 'thinking'}
-          className="absolute bottom-full left-1/2 -mb-3 -translate-x-1/2"
+          // Higher up on holidays, to leave room for hats
+          className={cn('absolute bottom-full left-1/2 -translate-x-1/2', outfit ? 'mb-4' : '-mb-3')}
         />
+      )}
+      {outfit?.falling && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          shapeRendering="crispEdges"
+          className="absolute top-0 left-0 w-full"
+        >
+          <g className="motion-safe:animate-fall">
+            {Object.entries(falling).map(([char, { fill }]) => (
+              <g key={char} className={outfit.falling?.colors[char]}>
+                <path d={fill} />
+                <path d={fill} transform="translate(0 -32)" />
+              </g>
+            ))}
+          </g>
+        </svg>
       )}
       <button
         data-mascot
@@ -128,7 +162,7 @@ export default function Mascot({ place, className }: MascotProps) {
         onMouseEnter={sayHello}
         onFocus={sayHello}
         onClick={sayHello}
-        className="flex w-full cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="relative flex w-full cursor-pointer flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
         {/* The drawing starts at pixel 3, 4 of a 32x32 square: the viewBox puts it back in the middle */}
         <svg
@@ -137,14 +171,14 @@ export default function Mascot({ place, className }: MascotProps) {
           shapeRendering="crispEdges"
           className={cn('w-full', FLOAT[mood])}
         >
-          {['{', '}'].map((brace) => (
-            <Part
-              key={brace}
-              part={parts[brace]}
-              color={BRACE_COLORS[mood]}
-              outline="fill-mascot-outline"
-              className={moves[brace]}
-            />
+          {[
+            { brace: '{', snow: '[', color: outfit?.left },
+            { brace: '}', snow: ']', color: outfit?.right },
+          ].map(({ brace, snow, color }) => (
+            <g key={brace} className={moves[brace]}>
+              <Part part={parts[brace]} color={color ?? BRACE_COLORS[mood]} outline="fill-mascot-outline" />
+              <Part part={parts[snow]} color={outfit?.snow ?? ''} outline="fill-mascot-outline" />
+            </g>
           ))}
           {['m', 'o', 'w'].map((face) => (
             <Part key={face} part={parts[face]} color="fill-mascot-face" className={moves[face]} />
@@ -154,6 +188,18 @@ export default function Mascot({ place, className }: MascotProps) {
           ))}
           <Part part={extras['o']} color="fill-mascot-face" className={cn('opacity-0', moves.extra)} />
           <Part part={extras['t']} color="fill-mascot-tear" className={cn('opacity-0', moves.extra)} />
+          {/* Accessories are drawn on the whole square, so they start from its corner */}
+          <g transform="translate(-3 -4)">
+            {Object.entries(outfit?.accessory.colors ?? {}).map(([char, color]) => (
+              <Part
+                key={char}
+                part={accessory[char]}
+                color={color}
+                outline="fill-mascot-outline"
+                className={outfit?.accessory.moves?.[char]}
+              />
+            ))}
+          </g>
         </svg>
         <svg
           aria-hidden="true"
