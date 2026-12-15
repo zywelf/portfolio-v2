@@ -56,6 +56,21 @@
   --animate-wipe: wipe 0.45s steps(5) both;
   --animate-float: float 2.4s ease-in-out infinite;
   --animate-float-shadow: float-shadow 2.4s steps(3) infinite;
+  --animate-float-fast: float 1.6s ease-in-out infinite;
+  --animate-float-shadow-fast: float-shadow 1.6s steps(3) infinite;
+  --animate-float-slow: float 4.8s ease-in-out infinite;
+  --animate-float-shadow-slow: float-shadow 4.8s steps(3) infinite;
+  --animate-glance: glance 2.4s step-end infinite;
+  --animate-tap: tap 2.4s step-end infinite;
+  --animate-hop: hop 0.8s step-end infinite;
+  --animate-nudge: nudge 4.8s step-end infinite;
+  --animate-nudge-fast: nudge 0.8s step-end infinite;
+  --animate-sag: sag 4.8s step-end infinite;
+  --animate-tear: tear 2.4s step-end infinite;
+  --animate-wink: wink 2.4s step-end infinite;
+  --animate-before-wink: before-wink 2.4s step-end infinite;
+  --animate-snore: snore 4.8s step-end infinite;
+  --animate-peek: peek 4.8s step-end infinite;
   --animate-look: look 4.8s step-end infinite;
   --animate-eyes-closed: eyes-closed 4.8s step-end infinite;
   --animate-rise: rise 0.6s 0.45s both;
@@ -69,6 +84,7 @@
   --color-mascot-sleepy: --theme(--color-yellow-800);
   --color-mascot-face: var(--mascot-face);
   --color-mascot-detail: var(--mascot-detail);
+  --color-mascot-tear: --theme(--color-sky-400);
   --color-mascot-outline: --theme(--color-zinc-900);
   --color-bubble: var(--bubble);
   --color-bubble-edge: var(--bubble-edge);
@@ -170,6 +186,129 @@
       opacity: 0;
     }
     90% {
+      opacity: 1;
+    }
+  }
+
+  /*
+    Moods of the mascot. Everything jumps by whole pixels of the drawing, like in an old video game.
+    glance = eyes to the right, then to the left     tap = two quick taps upwards
+    hop = eyes jumping                               nudge = a brace moving sideways, see --brace in Mascot.tsx
+    sag = braces dropping a little
+  */
+  @keyframes glance {
+    0%,
+    40%,
+    70% {
+      transform: none;
+    }
+    20% {
+      transform: translateX(1px);
+    }
+    50% {
+      transform: translateX(-1px);
+    }
+  }
+  @keyframes tap {
+    0%,
+    20%,
+    40% {
+      transform: none;
+    }
+    10%,
+    30% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes hop {
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateX(var(--brace));
+    }
+  }
+  @keyframes sag {
+    50% {
+      transform: translateY(1px);
+    }
+  }
+
+  /* A tear that shows up under the eye and falls one pixel at a time */
+  @keyframes tear {
+    0%,
+    80% {
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+      transform: none;
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(1px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(2px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(4px);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(6px);
+    }
+  }
+
+  /* The wink: first the eye is open, then the winking one takes its place */
+  @keyframes wink {
+    0% {
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+  }
+  @keyframes before-wink {
+    0% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 0;
+    }
+  }
+
+  /* Sleeping: the "z" letters go up and vanish, and one eye tries to open twice, then gives up */
+  @keyframes snore {
+    0%,
+    85% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(1px);
+    }
+    35% {
+      opacity: 1;
+      transform: none;
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes peek {
+    0%,
+    62%,
+    80% {
+      opacity: 0;
+    }
+    56%,
+    68% {
       opacity: 1;
     }
   }

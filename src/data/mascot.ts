@@ -5,6 +5,7 @@ import type { MascotMood } from '@/types'
     {  left brace     }  right brace
     o  eye            m  mouth
     -  eyelid         z  the "z" of sleep
+    w  winking eye    t  tear
     .  empty
   The dark outline is not drawn here: it is added on its own around every pixel (see lib/pixel-art.ts).
   Example: to open the mouth wider, add one more "m" next to the others.
@@ -124,9 +125,9 @@ export const MASCOT_DRAWINGS: Record<MascotMood, string[]> = {
     '...{{................}}...',
     '...{{................}}...',
     '...{{................}}...',
-    '.{{......oo.....o....}}...',
-    '.{{......oo...oo.....}}...',
-    '...{{....oo.....o......}}.',
+    '.{{......oo.....w....}}...',
+    '.{{......oo...ww.....}}...',
+    '...{{....oo.....w......}}.',
     '...{{..................}}.',
     '...{{........m.......}}...',
     '...{{.....mmm........}}...',
@@ -157,4 +158,19 @@ export const MASCOT_DRAWINGS: Record<MascotMood, string[]> = {
     '.....{{{..........}}}.....',
     '..........................',
   ],
+}
+
+/*
+  Extra pixels that only show at some moments of the animation, drawn over the mascot in the same position.
+  Example: the closed eyes of the calm mascot appear for a moment when it blinks.
+*/
+export const MASCOT_EXTRAS: Partial<Record<MascotMood, string[]>> = {
+  // Closed eyes
+  idle: ['', '', '', '', '', '', '', '', '.........oo....oo'],
+  // A tear under the right eye
+  sad: ['', '', '', '', '', '', '', '', '', '', '................t'],
+  // The right eye before the wink
+  ironic: ['', '', '', '', '', '', '', '', '...............oo', '...............oo', '...............oo'],
+  // The right eye trying to open
+  sleepy: ['', '', '', '', '', '', '', '', '...............oo', '...............oo'],
 }

@@ -1,6 +1,6 @@
 'use client'
 import { useTranslations } from 'next-intl'
-import { MASCOT_DRAWINGS } from '@/data/mascot'
+import { MASCOT_DRAWINGS, MASCOT_EXTRAS } from '@/data/mascot'
 import { drawPixels, type PixelPart } from '@/lib/pixel-art'
 import { cn } from '@/lib/utils'
 import type { MascotMood } from '@/types'
@@ -18,8 +18,59 @@ const BRACE_COLORS: Record<MascotMood, string> = {
   sleepy: 'fill-mascot-sleepy',
 }
 
-// The eyes while blinking: one line, at half the height of the open ones
-const CLOSED_EYES = drawPixels(MASCOT_DRAWINGS.idle.map((row, y) => (y === 8 ? row : '')))['o']
+// How each mood floats: happy is quick, sad and sleepy are slow
+const FLOAT: Record<MascotMood, string> = {
+  idle: 'motion-safe:animate-float',
+  thinking: 'motion-safe:animate-float',
+  happy: 'motion-safe:animate-float-fast',
+  skeptical: 'motion-safe:animate-float',
+  sad: 'motion-safe:animate-float-slow',
+  ironic: 'motion-safe:animate-float',
+  sleepy: 'motion-safe:animate-float-slow',
+}
+
+const FLOAT_SHADOW: Record<MascotMood, string> = {
+  idle: 'motion-safe:animate-float-shadow',
+  thinking: 'motion-safe:animate-float-shadow',
+  happy: 'motion-safe:animate-float-shadow-fast',
+  skeptical: 'motion-safe:animate-float-shadow',
+  sad: 'motion-safe:animate-float-shadow-slow',
+  ironic: 'motion-safe:animate-float-shadow',
+  sleepy: 'motion-safe:animate-float-shadow-slow',
+}
+
+// What moves in each mood. The keys are the characters of the drawings in data/mascot.ts, "extra" is for the
+// pixels of MASCOT_EXTRAS. --brace is how far a brace goes sideways: negative is left, positive is right
+const MOVES: Record<MascotMood, Partial<Record<string, string>>> = {
+  idle: { o: 'motion-safe:animate-look', extra: 'motion-safe:animate-eyes-closed' },
+  thinking: { o: 'motion-safe:animate-glance', '}': 'motion-safe:animate-tap' },
+  happy: {
+    o: 'motion-safe:animate-hop',
+    '{': '[--brace:-1px] motion-safe:animate-nudge-fast',
+    '}': '[--brace:1px] motion-safe:animate-nudge-fast',
+  },
+  skeptical: {
+    o: 'motion-safe:animate-glance',
+    '{': '[--brace:1px] motion-safe:animate-nudge',
+    '}': '[--brace:-1px] motion-safe:animate-nudge',
+  },
+  sad: {
+    '{': 'motion-safe:animate-sag',
+    '}': 'motion-safe:animate-sag',
+    extra: 'motion-safe:animate-tear',
+  },
+  ironic: {
+    '{': 'motion-safe:animate-tap',
+    w: 'motion-safe:animate-wink',
+    extra: 'motion-safe:animate-before-wink',
+  },
+  sleepy: {
+    '{': 'motion-safe:animate-sag',
+    '}': 'motion-safe:animate-sag',
+    z: 'motion-safe:animate-snore',
+    extra: 'motion-safe:animate-peek',
+  },
+}
 
 // On the light theme the face is dark, so a dark outline around it would only make it look swollen
 const FACE_OUTLINE = 'hidden fill-mascot-outline dark:block'
@@ -54,8 +105,9 @@ type MascotProps = {
 export default function Mascot({ place, className }: MascotProps) {
   const t = useTranslations('mascot')
   const { mood, text, greet } = useMascot()
-  const isIdle = mood === 'idle'
   const parts = drawPixels(MASCOT_DRAWINGS[mood])
+  const extras = drawPixels(MASCOT_EXTRAS[mood] ?? [])
+  const moves = MOVES[mood]
   const sayHello = () => greet(t(`greeting.${place}`))
 
   return (
@@ -83,31 +135,31 @@ export default function Mascot({ place, className }: MascotProps) {
           aria-hidden="true"
           viewBox="-3 -4 32 32"
           shapeRendering="crispEdges"
-          className="w-full motion-safe:animate-float"
+          className={cn('w-full', FLOAT[mood])}
         >
-          <Part part={parts['{']} color={BRACE_COLORS[mood]} outline="fill-mascot-outline" />
-          <Part part={parts['}']} color={BRACE_COLORS[mood]} outline="fill-mascot-outline" />
-          <Part part={parts['m']} color="fill-mascot-face" />
-          <Part
-            part={parts['o']}
-            color="fill-mascot-face"
-            className={cn(isIdle && 'motion-safe:animate-look')}
-          />
-          {isIdle && (
+          {['{', '}'].map((brace) => (
             <Part
-              part={CLOSED_EYES}
-              color="fill-mascot-face"
-              className="opacity-0 motion-safe:animate-eyes-closed"
+              key={brace}
+              part={parts[brace]}
+              color={BRACE_COLORS[mood]}
+              outline="fill-mascot-outline"
+              className={moves[brace]}
             />
-          )}
-          <Part part={parts['-']} color="fill-mascot-detail" />
-          <Part part={parts['z']} color="fill-mascot-detail" />
+          ))}
+          {['m', 'o', 'w'].map((face) => (
+            <Part key={face} part={parts[face]} color="fill-mascot-face" className={moves[face]} />
+          ))}
+          {['-', 'z'].map((detail) => (
+            <Part key={detail} part={parts[detail]} color="fill-mascot-detail" className={moves[detail]} />
+          ))}
+          <Part part={extras['o']} color="fill-mascot-face" className={cn('opacity-0', moves.extra)} />
+          <Part part={extras['t']} color="fill-mascot-tear" className={cn('opacity-0', moves.extra)} />
         </svg>
         <svg
           aria-hidden="true"
           viewBox="0 0 16 3"
           shapeRendering="crispEdges"
-          className="-mt-[10%] w-1/2 fill-border opacity-60 motion-safe:animate-float-shadow"
+          className={cn('-mt-[10%] w-1/2 fill-border opacity-60', FLOAT_SHADOW[mood])}
         >
           <path d="M4 0h8v1h-8zM1 1h14v1h-14zM4 2h8v1h-8z" />
         </svg>
