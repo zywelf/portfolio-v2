@@ -5,7 +5,7 @@ export default function Logo() {
   return (
     <a
       href="#hero"
-      className="inline-flex items-center gap-2 font-heading text-xl leading-none font-bold text-foreground md:text-2xl"
+      className="inline-flex items-center gap-2 font-heading text-2xl leading-none text-foreground md:text-3xl"
     >
       <svg aria-hidden="true" viewBox="0 0 3 10" shapeRendering="crispEdges" className={BRACE_CLASS}>
         <path d="M1 0h2v1h-2zM1 1h1v3h-1zM0 4h1v2h-1zM1 6h1v3h-1zM1 9h2v1h-2z" />

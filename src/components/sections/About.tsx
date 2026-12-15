@@ -6,7 +6,7 @@ import Card from '../ui/Card'
 import LevelBar from '../ui/LevelBar'
 import SectionTitle from '../ui/SectionTitle'
 
-const CARD_TITLE_CLASS = 'font-heading text-xl font-bold text-foreground'
+const CARD_TITLE_CLASS = 'font-heading text-2xl text-foreground'
 const SOCIAL_LINK_CLASS = 'text-foreground hover:text-highlight'
 
 // level = squares filled out of 5 in the bar

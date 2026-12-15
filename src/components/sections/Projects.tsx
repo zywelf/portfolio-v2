@@ -16,7 +16,7 @@ export default function Projects() {
       <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((item) => (
           <Card key={item.title}>
-            <h3 className="font-heading text-2xl font-bold text-foreground">{item.title}</h3>
+            <h3 className="font-heading text-3xl text-foreground">{item.title}</h3>
             {/* grow pushes badges and links to the bottom, so they line up across cards in the same row */}
             <p className="grow text-sm leading-relaxed text-muted-foreground">{t(item.description)}</p>
             <div className="flex flex-wrap gap-1.5">

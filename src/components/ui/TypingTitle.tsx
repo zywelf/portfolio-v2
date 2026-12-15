@@ -10,7 +10,7 @@ export default function TypingTitle({ label }: TypingTitleProps) {
   return (
     <h1
       aria-label={label}
-      className="font-heading text-5xl leading-none font-bold tracking-tight whitespace-nowrap text-foreground md:text-6xl lg:text-7xl"
+      className="font-heading text-6xl leading-none whitespace-nowrap text-foreground md:text-7xl lg:text-8xl"
     >
       {/* Only the first word changes, "Developer" stays still on the line below */}
       <span aria-hidden="true" className="block">

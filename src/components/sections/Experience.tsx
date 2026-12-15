@@ -17,7 +17,7 @@ export default function Experience() {
           <Card key={`job-${job.company}`} className="gap-3.5 md:p-6">
             {/* Role, company and period */}
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="font-heading text-2xl font-bold text-foreground">
+              <h3 className="font-heading text-3xl text-foreground">
                 {job.role} <span className="whitespace-nowrap text-highlight">@ {job.company}</span>
               </h3>
               <span className="border-2 border-border bg-muted px-2 py-1 text-xs whitespace-nowrap text-highlight-strong">

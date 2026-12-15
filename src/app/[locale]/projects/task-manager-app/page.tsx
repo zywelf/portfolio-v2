@@ -55,7 +55,7 @@ export default async function TaskManagerDemoPage({ params }: Props) {
         <span className="text-xs font-bold tracking-widest text-highlight-strong uppercase">
           {t('kicker')}
         </span>
-        <h1 className="font-heading text-5xl leading-none font-bold sm:text-6xl">
+        <h1 className="font-heading text-6xl leading-none sm:text-7xl">
           Task <span className="text-highlight">Manager</span>
         </h1>
         <p className="leading-relaxed text-pretty text-muted-foreground">{t('intro')}</p>
@@ -65,7 +65,7 @@ export default async function TaskManagerDemoPage({ params }: Props) {
           ))}
         </div>
         <Card className="gap-2">
-          <h2 className="font-heading text-xl font-bold">{t('try_title')}</h2>
+          <h2 className="font-heading text-2xl">{t('try_title')}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{t('try_body')}</p>
         </Card>
         {project && (

@@ -10,7 +10,7 @@ export default function HobbiesSkeleton() {
   return (
     <Section id="hobbies" className="reveal">
       <SectionTitle>
-        {t('title')} <span className="text-xl text-muted-foreground">/ {t('games')}</span>
+        {t('title')} <span className="text-2xl text-muted-foreground">/ {t('games')}</span>
       </SectionTitle>
       {/* Same widths as the real covers, so nothing moves when they arrive */}
       <div className="-mx-2.5 -my-2 flex overflow-hidden">

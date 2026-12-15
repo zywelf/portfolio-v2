@@ -23,7 +23,7 @@ export default function Hobbies({ games }: HobbiesProps) {
   return (
     <Section id="hobbies" className="reveal">
       <SectionTitle>
-        {t('title')} <span className="text-xl text-muted-foreground">/ {t('games')}</span>
+        {t('title')} <span className="text-2xl text-muted-foreground">/ {t('games')}</span>
       </SectionTitle>
       {games.length === 0 ? (
         <EmptyState />

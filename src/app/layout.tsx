@@ -1,6 +1,6 @@
 import PixelWipe from '@/components/layout/PixelWipe'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
-import { JetBrains_Mono, Pixelify_Sans } from 'next/font/google'
+import { Jersey_10, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
@@ -11,10 +11,12 @@ const jetBrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
 })
 
-// Pixel font for titles, used with the font-heading class
-const pixelifySans = Pixelify_Sans({
+// Pixel font for titles, used with the font-heading class. It is already thick and has a single weight:
+// don't add font-bold to it, or the browser draws a fake, blurry bold
+const jersey10 = Jersey_10({
   subsets: ['latin'],
-  variable: '--font-pixelify',
+  weight: '400',
+  variable: '--font-jersey',
 })
 
 export const metadata: Metadata = {
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="it"
       suppressHydrationWarning
-      className={`${jetBrainsMono.variable} ${pixelifySans.variable}`}
+      className={`${jetBrainsMono.variable} ${jersey10.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
