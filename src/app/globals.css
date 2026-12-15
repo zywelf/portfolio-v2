@@ -84,6 +84,8 @@
   --color-mascot-ironic: --theme(--color-purple-400);
   --color-mascot-sleepy: --theme(--color-yellow-800);
   /* Mascot on holidays: left and right brace */
+  --color-mascot-new-year: --theme(--color-amber-400);
+  --color-mascot-epiphany: --theme(--color-yellow-700);
   --color-mascot-christmas-left: --theme(--color-red-600);
   --color-mascot-christmas-right: --theme(--color-green-600);
   --color-mascot-face: var(--mascot-face);

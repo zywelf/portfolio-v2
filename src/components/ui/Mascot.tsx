@@ -1,7 +1,7 @@
 'use client'
 import { useTranslations } from 'next-intl'
 import { MASCOT_DRAWINGS, MASCOT_EXTRAS } from '@/data/mascot'
-import { MASCOT_OUTFITS } from '@/data/mascot-holidays'
+import { MASCOT_OUTFITS, type Layer } from '@/data/mascot-holidays'
 import { drawPixels, type PixelPart } from '@/lib/pixel-art'
 import { cn } from '@/lib/utils'
 import type { MascotMood } from '@/types'
@@ -103,6 +103,34 @@ function Part({ part, color, outline = FACE_OUTLINE, className }: PartProps) {
   )
 }
 
+// The color blocks of a brace, from the top. Example with 2 colors: rows 1-2 red, 3-4 blue, 5-6 red...
+function BraceBlocks({ rows, brace, colors }: { rows: string[]; brace: string; colors: string[] }) {
+  const top = rows.findIndex((row) => row.includes(brace))
+  return colors.map((color, i) => {
+    const block = rows.map((row, y) => (Math.floor((y - top) / 2) % colors.length === i ? row : ''))
+    return <path key={color} d={drawPixels(block)[brace]?.fill} className={color} />
+  })
+}
+
+// Something worn on a holiday. It is drawn on the whole square, so it starts from its corner
+function Accessory({ layer }: { layer?: Layer }) {
+  if (!layer) return null
+  const parts = drawPixels(layer.rows)
+  return (
+    <g transform="translate(-3 -4)">
+      {Object.entries(layer.colors).map(([char, color]) => (
+        <Part
+          key={char}
+          part={parts[char]}
+          color={color}
+          outline="fill-mascot-outline"
+          className={layer.moves?.[char]}
+        />
+      ))}
+    </g>
+  )
+}
+
 type MascotProps = {
   // Where the mascot is: each place has its own greeting
   place: 'hero' | 'contact'
@@ -121,7 +149,10 @@ export default function Mascot({ place, className }: MascotProps) {
   const parts = drawPixels(outfit?.snow ? addSnow(drawing) : drawing)
   const extras = drawPixels(MASCOT_EXTRAS[mood] ?? [])
   const moves = MOVES[mood]
-  const accessory = drawPixels(outfit?.accessory.rows ?? [])
+  // Over a mask the eyes are always white, with no outline: dark ones would get lost in it
+  const eyes = outfit?.behindFace
+    ? { color: 'fill-zinc-100', outline: 'hidden' }
+    : { color: 'fill-mascot-face' }
   const falling = drawPixels(outfit?.falling?.rows ?? [])
   // On holidays the first mascot gives its wishes instead of the usual greeting
   const sayHello = () => greet(holiday && place === 'hero' ? t(`holiday.${holiday}`) : t(`greeting.${place}`))
@@ -176,30 +207,26 @@ export default function Mascot({ place, className }: MascotProps) {
             { brace: '}', snow: ']', color: outfit?.right },
           ].map(({ brace, snow, color }) => (
             <g key={brace} className={moves[brace]}>
-              <Part part={parts[brace]} color={color ?? BRACE_COLORS[mood]} outline="fill-mascot-outline" />
+              <Part
+                part={parts[brace]}
+                color={typeof color === 'string' ? color : BRACE_COLORS[mood]}
+                outline="fill-mascot-outline"
+              />
+              {Array.isArray(color) && <BraceBlocks rows={drawing} brace={brace} colors={color} />}
               <Part part={parts[snow]} color={outfit?.snow ?? ''} outline="fill-mascot-outline" />
             </g>
           ))}
-          {['m', 'o', 'w'].map((face) => (
-            <Part key={face} part={parts[face]} color="fill-mascot-face" className={moves[face]} />
+          <Accessory layer={outfit?.behindFace} />
+          <Part part={parts['m']} color="fill-mascot-face" />
+          {['o', 'w'].map((eye) => (
+            <Part key={eye} part={parts[eye]} {...eyes} className={moves[eye]} />
           ))}
           {['-', 'z'].map((detail) => (
             <Part key={detail} part={parts[detail]} color="fill-mascot-detail" className={moves[detail]} />
           ))}
-          <Part part={extras['o']} color="fill-mascot-face" className={cn('opacity-0', moves.extra)} />
+          <Part part={extras['o']} {...eyes} className={cn('opacity-0', moves.extra)} />
           <Part part={extras['t']} color="fill-mascot-tear" className={cn('opacity-0', moves.extra)} />
-          {/* Accessories are drawn on the whole square, so they start from its corner */}
-          <g transform="translate(-3 -4)">
-            {Object.entries(outfit?.accessory.colors ?? {}).map(([char, color]) => (
-              <Part
-                key={char}
-                part={accessory[char]}
-                color={color}
-                outline="fill-mascot-outline"
-                className={outfit?.accessory.moves?.[char]}
-              />
-            ))}
-          </g>
+          <Accessory layer={outfit?.accessory} />
         </svg>
         <svg
           aria-hidden="true"
