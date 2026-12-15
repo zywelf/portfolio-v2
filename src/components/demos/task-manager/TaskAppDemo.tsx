@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
-import { THEMES } from './constants'
+import { useState } from 'react'
 import { useTasks } from './hooks/useTasks'
 import { useToast } from './hooks/useToast'
 import { useTutorial } from './hooks/useTutorial'
@@ -100,8 +99,7 @@ export default function TaskAppDemo() {
   return (
     <div className="box-border w-103.5 rounded-4xl bg-neutral-950 p-3 shadow-2xl">
       <div
-        style={THEMES[dark ? 'dark' : 'light'] as CSSProperties}
-        className="relative flex h-211 font-demo w-97.5 select-none flex-col overflow-hidden rounded-3xl bg-tm-bg text-tm-text transition-colors duration-300"
+        className={`${dark ? 'tm-dark' : 'tm-light'} relative flex h-211 font-demo w-97.5 select-none flex-col overflow-hidden rounded-3xl bg-tm-bg text-tm-text transition-colors duration-300`}
       >
         <StatusBar accent={screen === 'tasks'} />
 

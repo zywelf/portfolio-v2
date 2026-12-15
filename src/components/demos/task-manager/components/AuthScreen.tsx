@@ -68,7 +68,7 @@ export default function AuthScreen({ onLogin }: { onLogin: () => void }) {
         ) : (
           <button
             onClick={switchMode}
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest"
+            className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold uppercase tracking-widest"
           >
             <ArrowLeft size={16} />
             Task Manager
@@ -121,7 +121,7 @@ export default function AuthScreen({ onLogin }: { onLogin: () => void }) {
         <span className="text-tm-muted">
           {isLogin ? "Don't have an account?" : 'Already have an account?'}
         </span>
-        <button className="font-extrabold text-tm-accent" onClick={switchMode}>
+        <button className="cursor-pointer font-extrabold text-tm-accent" onClick={switchMode}>
           {isLogin ? 'Sign up' : 'Log in'}
         </button>
       </div>

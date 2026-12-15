@@ -9,36 +9,6 @@ export const SEED_TASKS: Task[] = [
   { id: 6, title: 'Plan weekend trip', desc: 'Check train times', completed: false },
 ]
 
-// Values of the --tm-* variables, exposed as Tailwind colors (bg-tm-bg, text-tm-accent...) in globals.css
-export const THEMES = {
-  dark: {
-    '--tm-bg': '#0a0a0a',
-    '--tm-surface': '#1a1a1a',
-    '--tm-text': '#ededed',
-    '--tm-muted': '#a0a0a0',
-    '--tm-divider': '#2e2e2e',
-    '--tm-accent': '#2DD4BF',
-    '--tm-accent-hover': '#5eead4',
-    '--tm-accent-soft': 'rgba(45,212,191,.14)',
-    '--tm-on-accent': '#0a0a0a',
-    '--tm-danger': '#dc2626',
-    '--tm-highlight': '#2DD4BF',
-  },
-  light: {
-    '--tm-bg': '#f5f5f5',
-    '--tm-surface': '#ffffff',
-    '--tm-text': '#1a1a1a',
-    '--tm-muted': '#6b6b6b',
-    '--tm-divider': '#e0e0e0',
-    '--tm-accent': '#0D9488',
-    '--tm-accent-hover': '#0f766e',
-    '--tm-accent-soft': 'rgba(13,148,136,.12)',
-    '--tm-on-accent': '#f5f5f5',
-    '--tm-danger': '#dc2626',
-    '--tm-highlight': '#5eead4',
-  },
-} satisfies Record<string, Record<`--tm-${string}`, string>>
-
 export const TUTORIAL_STEPS: { title: string; body: string }[] = [
   {
     title: 'Swipe right on a task to complete it',

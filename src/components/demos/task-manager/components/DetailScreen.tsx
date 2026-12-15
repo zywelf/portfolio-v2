@@ -20,13 +20,16 @@ export default function DetailScreen({ task, onBack, onDelete, onToggle, onSave 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex h-13 items-center justify-between border-b-2 border-tm-divider px-3">
-        <button onClick={onBack} className="flex h-11 items-center gap-1.5 px-2.5 text-base font-semibold">
+        <button
+          onClick={onBack}
+          className="flex h-11 cursor-pointer items-center gap-1.5 px-2.5 text-base font-semibold"
+        >
           <ArrowLeft size={20} />
           My tasks
         </button>
         <button
           onClick={onDelete}
-          className="flex h-11 items-center gap-1.5 px-2.5 text-base font-extrabold text-tm-danger"
+          className="flex h-11 cursor-pointer items-center gap-1.5 px-2.5 text-base font-extrabold text-tm-danger"
         >
           <Trash2 size={18} />
           Delete
@@ -62,7 +65,7 @@ export default function DetailScreen({ task, onBack, onDelete, onToggle, onSave 
         </label>
         <button
           onClick={onToggle}
-          className="flex h-13 items-center justify-between rounded-xl border border-tm-divider px-4 text-base font-extrabold hover:bg-tm-surface"
+          className="flex h-13 cursor-pointer items-center justify-between rounded-xl border border-tm-divider px-4 text-base font-extrabold hover:bg-tm-surface"
         >
           <span>{done ? 'Reopen task' : 'Mark as completed'}</span>
           {done ? <Undo2 size={20} /> : <Check size={20} />}

@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server'
 import { FiArrowLeft } from 'react-icons/fi'
 import AppLink from '@/components/ui/AppLink'
 import TaskAppDemo from '@/components/demos/task-manager/TaskAppDemo'
+import TechBadge from '@/components/ui/TechBadge'
+import { PROJECTS } from '@/data/projects'
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -11,7 +13,8 @@ const archivo = Archivo({
   variable: '--font-archivo',
 })
 
-const STACK = ['Expo SDK 54', 'TypeScript', 'expo-router', 'Reanimated', 'React Query']
+// Same entry as the project card on the home page, which links to this demo
+const project = PROJECTS.find((p) => p.links?.some((link) => link.href === '/projects/task-manager-app'))
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -53,22 +56,22 @@ export default async function TaskManagerDemoPage({ params }: Props) {
         <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">Task Manager</h1>
         <p className="text-lg leading-normal text-muted-foreground text-pretty">{t('intro')}</p>
         <div className="flex flex-wrap gap-2">
-          {STACK.map((s) => (
-            <span key={s} className="rounded-full border border-border px-3 py-1.5 text-sm">
-              {s}
-            </span>
+          {project?.technologies.map((tech) => (
+            <TechBadge key={tech.name} name={tech.name} icon={tech.icon} />
           ))}
         </div>
         <div className="mt-2 flex flex-col gap-2 rounded-2xl border border-border bg-card px-5 py-4.5">
           <span className="text-base font-extrabold">{t('try_title')}</span>
           <span className="text-base leading-normal text-muted-foreground">{t('try_body')}</span>
         </div>
-        <AppLink
-          href="https://github.com/zywelf/task-manager-app"
-          className="text-base font-semibold text-teal-light hover:text-teal"
-        >
-          {t('code')}
-        </AppLink>
+        {project && (
+          <AppLink
+            href={project.githubUrl}
+            className="text-base font-semibold text-teal-light hover:text-teal"
+          >
+            {t('code')}
+          </AppLink>
+        )}
       </section>
 
       <div className="flex-none rounded-4xl ring-1 ring-border shadow-2xl shadow-teal-light/10">

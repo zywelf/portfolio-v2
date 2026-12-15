@@ -55,7 +55,7 @@ export default function TaskRow({ task, dx, dragging, swipeHandlers, onToggle }:
             onToggle()
           }}
           aria-label="Toggle complete"
-          className="grid h-11 w-11 flex-none place-items-center"
+          className="grid h-11 w-11 flex-none cursor-pointer place-items-center"
         >
           <span
             className={`grid h-5.5 w-5.5 place-items-center rounded-md border-2 border-tm-accent text-tm-bg ${task.completed ? 'bg-tm-accent' : ''}`}

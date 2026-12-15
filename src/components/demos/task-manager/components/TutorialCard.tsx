@@ -17,7 +17,7 @@ export default function TutorialCard({ step, total, title, body, onSkip }: Tutor
         <span className="text-xs font-semibold uppercase tracking-widest text-tm-accent">
           Step {step} of {total}
         </span>
-        <button onClick={onSkip} className="py-1 text-sm font-semibold opacity-70">
+        <button onClick={onSkip} className="cursor-pointer py-1 text-sm font-semibold opacity-70">
           Skip tutorial
         </button>
       </div>

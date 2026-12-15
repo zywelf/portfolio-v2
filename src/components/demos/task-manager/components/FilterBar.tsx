@@ -35,13 +35,17 @@ export default function FilterBar({
           <button
             key={key}
             onClick={() => onFilterChange(key)}
-            className={`-mb-0.5 mr-5.5 flex items-center gap-1.5 border-b-3 text-base font-extrabold ${filter === key ? 'border-tm-accent text-tm-text' : 'border-transparent text-tm-muted'}`}
+            className={`-mb-0.5 mr-5.5 flex cursor-pointer items-center gap-1.5 border-b-3 text-base font-extrabold ${filter === key ? 'border-tm-accent text-tm-text' : 'border-transparent text-tm-muted'}`}
           >
             {FILTER_LABELS[key]}
             <span className="text-xs font-normal">{counts[key]}</span>
           </button>
         ))}
-        <button onClick={onToggleSearch} aria-label="Search" className="ml-auto grid w-14 place-items-center">
+        <button
+          onClick={onToggleSearch}
+          aria-label="Search"
+          className="ml-auto grid w-14 cursor-pointer place-items-center"
+        >
           <Search size={22} />
         </button>
       </div>

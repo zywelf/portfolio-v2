@@ -21,13 +21,13 @@ export default function InfoDialog({ onClose, onReplay }: { onClose: () => void;
         <div className="grid grid-cols-2 gap-2 px-5 pb-5 pt-4">
           <button
             onClick={onReplay}
-            className="h-12.5 rounded-xl border border-tm-divider px-3.5 text-left text-base font-extrabold hover:bg-tm-surface"
+            className="h-12.5 cursor-pointer rounded-xl border border-tm-divider px-3.5 text-left text-base font-extrabold hover:bg-tm-surface"
           >
             Replay tutorial
           </button>
           <button
             onClick={onClose}
-            className="h-12.5 rounded-xl bg-tm-accent px-3.5 text-left text-base font-extrabold text-tm-on-accent hover:bg-tm-accent-hover"
+            className="h-12.5 cursor-pointer rounded-xl bg-tm-accent px-3.5 text-left text-base font-extrabold text-tm-on-accent hover:bg-tm-accent-hover"
           >
             Got it!
           </button>

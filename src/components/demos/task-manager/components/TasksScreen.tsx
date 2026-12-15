@@ -76,7 +76,7 @@ export default function TasksScreen(props: TasksScreenProps) {
       <div className="absolute inset-x-0 bottom-0 bg-tm-bg px-4 pb-6.5 pt-3">
         <button
           onClick={props.onOpenSheet}
-          className="flex h-15 w-full items-center justify-between rounded-2xl border border-tm-divider bg-tm-surface pl-5 pr-2.5 text-left text-lg text-tm-muted"
+          className="flex h-15 w-full cursor-pointer items-center justify-between rounded-2xl border border-tm-divider bg-tm-surface pl-5 pr-2.5 text-left text-lg text-tm-muted"
         >
           <span>Add a task…</span>
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-tm-accent text-tm-on-accent">

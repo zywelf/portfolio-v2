@@ -8,7 +8,7 @@ export default function Toast({ toast, onUndo }: { toast: ToastMessage; onUndo: 
     >
       <span>{toast.text}</span>
       {toast.undo && (
-        <button onClick={onUndo} className="h-11 px-3 font-extrabold text-tm-accent">
+        <button onClick={onUndo} className="h-11 cursor-pointer px-3 font-extrabold text-tm-accent">
           Undo
         </button>
       )}

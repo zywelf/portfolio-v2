@@ -162,7 +162,38 @@ html {
   }
 }
 
-/* Task Manager demo: its own light/dark palette, set as --tm-* variables by TaskAppDemo */
+/* Task Manager demo: its own light/dark palette, picked by the .tm-dark / .tm-light class on TaskAppDemo */
+.tm-dark {
+  --tm-bg: --theme(--color-neutral-950);
+  --tm-surface: --theme(--color-neutral-900);
+  --tm-text: --theme(--color-neutral-200);
+  --tm-muted: --theme(--color-neutral-400);
+  --tm-divider: --theme(--color-neutral-800);
+  --tm-accent: --theme(--color-teal-400);
+  --tm-accent-hover: --theme(--color-teal-300);
+  --tm-accent-soft: --theme(--color-teal-400 / 14%);
+  --tm-on-accent: --theme(--color-neutral-950);
+  --tm-highlight: --theme(--color-teal-400);
+}
+
+.tm-light {
+  --tm-bg: --theme(--color-neutral-100);
+  --tm-surface: --theme(--color-white);
+  --tm-text: --theme(--color-neutral-900);
+  --tm-muted: --theme(--color-neutral-500);
+  --tm-divider: --theme(--color-neutral-200);
+  --tm-accent: --theme(--color-teal-600);
+  --tm-accent-hover: --theme(--color-teal-700);
+  --tm-accent-soft: --theme(--color-teal-600 / 12%);
+  --tm-on-accent: --theme(--color-neutral-100);
+  --tm-highlight: --theme(--color-teal-300);
+}
+
+.tm-dark,
+.tm-light {
+  --tm-danger: --theme(--color-red-600);
+}
+
 @theme inline {
   --color-tm-bg: var(--tm-bg);
   --color-tm-surface: var(--tm-surface);
