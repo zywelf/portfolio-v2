@@ -9,8 +9,8 @@
   },
   "hero": {
     "title": "Full Stack Developer",
-    "subtitle": "Front to back, pixel to server.",
-    "description": "Hi, I'm Zywel I build the Frontend you see and the Backend that powers it.",
+    "subtitle": "New level unlocked: AI.",
+    "description": "I'm Zywel. I like knowing how things work under the hood: that's how I went from frontend to backend, and from backend to AI. Here's what I've built along the way.",
     "cta": "View my work"
   },
   "about": {
@@ -53,7 +53,7 @@
   },
   "projects": {
     "title": "Projects",
-    "ava_description": "My first AI project, built from scratch: a full-stack document assistant that lets you upload files and find them by meaning, not just by exact words. FastAPI backend with PostgreSQL and pgvector for semantic search, React and TypeScript frontend, fully containerized with Docker.",
+    "ava_description": "My first AI project, built from scratch: an assistant that answers questions about your documents and cites its sources, and says so when it can't find the answer. It searches by meaning with embeddings and pgvector and runs a local LLM (RAG). FastAPI and PostgreSQL backend, React and TypeScript frontend.",
     "vue_store_description": "E-commerce single page application with a product catalogue, URL-driven category filtering, product detail page, cart and light/dark theme. Design system built with CSS custom properties and unit tests with Vitest.",
     "task_manager_app_description": "A React Native mobile app for task management with JWT authentication, swipe gestures, dark/light theme and bilingual support. Built with Expo, TypeScript and connected to the Task Manager API backend.",
     "task_manager_description": "A RESTful API for task management built with Node.js, Express, and TypeScript. It features JWT authentication, robust input validation using Zod, and a PostgreSQL database managed via Prisma ORM. The project follows clean architecture principles and is fully containerized with Docker for seamless deployment.",

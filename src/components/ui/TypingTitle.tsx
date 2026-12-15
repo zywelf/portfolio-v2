@@ -15,7 +15,7 @@ export default function TypingTitle({ label }: TypingTitleProps) {
       {/* Only the first word changes, "Developer" stays still on the line below */}
       <span aria-hidden="true" className="block">
         <TypeAnimation
-          sequence={['Full Stack', 2000, 'Frontend', 2000, 'Backend', 2000]}
+          sequence={['Full Stack', 2000, 'Frontend', 2000, 'Backend', 2000, 'AI', 2000]}
           repeat={Infinity}
           speed={50}
           cursor={false}
