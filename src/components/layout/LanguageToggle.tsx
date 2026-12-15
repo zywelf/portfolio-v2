@@ -1,6 +1,7 @@
 'use client'
 import { useLocale } from 'next-intl'
 import { usePathname, useRouter } from '../../../i18n/navigation'
+import { setSwitchedLanguage } from '@/lib/language-switch'
 import { cn } from '@/lib/utils'
 import { PIXEL_BUTTON } from '../ui/styles'
 import { rememberTexts } from './LanguageTyping'
@@ -11,8 +12,10 @@ export default function LanguageToggle({ className }: { className?: string }) {
   const pathname = usePathname()
 
   const switchLanguage = () => {
+    const newLocale = locale === 'it' ? 'en' : 'it'
     rememberTexts()
-    router.replace(pathname, { locale: locale === 'it' ? 'en' : 'it', scroll: false })
+    setSwitchedLanguage(newLocale)
+    router.replace(pathname, { locale: newLocale, scroll: false })
   }
 
   return (

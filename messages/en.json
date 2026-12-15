@@ -93,5 +93,46 @@
     "try_title": "Try it",
     "try_body": "Tap Log in, then follow the tutorial. Drag tasks left and right, tap one to edit it, and use the sun icon to switch themes.",
     "code": "View the code on GitHub →"
+  },
+  "mascot": {
+    "label": "Site mascot: a face between two curly braces",
+    "greeting": {
+      "hero": "Take a look around. I'll be here, watching.",
+      "contact": "Go ahead, write. Zywel doesn't bite. Neither do I."
+    },
+    "languageChanged": "I speak English too. No big deal.",
+    "mood": {
+      "happy": "Done! Message sent.",
+      "skeptical": "Hmm… sure? Check your details.",
+      "sad": "Oops, something went wrong.",
+      "sleepy": "Zzz…"
+    },
+    "holiday": {
+      "newYear": "Happy New Year!",
+      "epiphany": "Happy Epiphany!",
+      "carnival": "Happy Carnival!",
+      "valentine": "Happy Valentine's Day!",
+      "womensDay": "Happy Women's Day!",
+      "piDay": "Happy Pi Day! π = 3.14…",
+      "easter": "Happy Easter!",
+      "liberation": "Happy Italian Liberation Day!",
+      "labourDay": "Happy Labour Day!",
+      "republicDay": "Happy Italian Republic Day!",
+      "ferragosto": "Happy Ferragosto, the Italian summer holiday!",
+      "programmersDay": "Happy Programmers' Day!",
+      "halloween": "Happy Halloween!",
+      "birthday": "It's my birthday today!",
+      "christmas": "Merry Christmas!"
+    },
+    "funFacts": [
+      "In 1947 they found a real \"bug\" inside a computer: it was a moth.",
+      "Python is named after Monty Python, not the snake.",
+      "Java was first called Oak.",
+      "JavaScript was written in about 10 days. Can you tell?",
+      "Ada Lovelace published a program in 1843. Without Stack Overflow.",
+      "The first .com domain is from 1985: symbolics.com.",
+      "Can't fix a bug? Explain it to a rubber duck. It really works.",
+      "There are 10 kinds of people: those who get binary and those who don't."
+    ]
   }
 }

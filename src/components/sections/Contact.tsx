@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react'
 import Section from '../layout/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
+import Mascot from '../ui/Mascot'
 import FormField from '../ui/FormField'
 import { PIXEL_BUTTON } from '../ui/styles'
 import { useContactForm } from '@/hooks/useContactForm'
@@ -27,14 +28,18 @@ const FIELDS: Field[] = [
 
 export default function Contact() {
   const t = useTranslations('contact')
-  const { formData, fieldErrors, status, isLoading, setField, handleSubmit } = useContactForm()
+  const { formData, fieldErrors, status, isLoading, setField, handleSubmit, handleInvalid } = useContactForm()
 
   return (
     <Section id="contact" className="reveal pb-24">
       <SectionTitle>{t('title')}</SectionTitle>
       <div className="flex flex-col items-center gap-10 lg:flex-row">
         <Card className="w-full md:p-7 lg:flex-1">
-          <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-3">
+          <form
+            onSubmit={handleSubmit}
+            onInvalidCapture={handleInvalid}
+            className="grid gap-5 md:grid-cols-3"
+          >
             {FIELDS.map((field) => {
               const errorCode = fieldErrors[field.id]
               return (
@@ -77,8 +82,10 @@ export default function Contact() {
           </form>
         </Card>
 
-        {/* Empty space kept for the mascot, added later on its own branch. Desktop only: under the form it looks like a hole */}
-        <div aria-hidden="true" className="hidden h-72 w-60 shrink-0 lg:block" />
+        {/* The space above the mascot is kept for its speech bubble */}
+        <div className="flex h-72 w-60 shrink-0 items-end justify-center">
+          <Mascot place="contact" className="w-48" />
+        </div>
       </div>
     </Section>
   )

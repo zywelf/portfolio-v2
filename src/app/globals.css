@@ -43,6 +43,10 @@
   --color-highlight-strong: var(--highlight-strong);
   --shadow-pixel: 4px 4px 0 var(--pixel-shadow);
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
+  /* Edge of the speech bubble: one strip per side, so the four corners stay cut like pixels */
+  --shadow-bubble:
+    0 -4px 0 var(--bubble-edge), 0 4px 0 var(--bubble-edge), -4px 0 0 var(--bubble-edge),
+    4px 0 0 var(--bubble-edge);
   /* Fills a whole box from the inside with the card color */
   --inset-shadow-fill: inset 0 0 0 10rem var(--card);
   --animate-blink: blink 1s steps(1) infinite;
@@ -50,7 +54,74 @@
   --animate-brace: brace 5s step-end infinite;
   --animate-brace-fast: brace-fast 0.6s step-end infinite;
   --animate-wipe: wipe 0.45s steps(5) both;
+  --animate-float: float 2.4s ease-in-out infinite;
+  --animate-float-shadow: float-shadow 2.4s steps(3) infinite;
+  --animate-float-fast: float 1.6s ease-in-out infinite;
+  --animate-float-shadow-fast: float-shadow 1.6s steps(3) infinite;
+  --animate-float-slow: float 4.8s ease-in-out infinite;
+  --animate-float-shadow-slow: float-shadow 4.8s steps(3) infinite;
+  --animate-glance: glance 2.4s step-end infinite;
+  --animate-tap: tap 2.4s step-end infinite;
+  --animate-hop: hop 0.8s step-end infinite;
+  --animate-nudge: nudge 4.8s step-end infinite;
+  --animate-nudge-fast: nudge 0.8s step-end infinite;
+  --animate-sag: sag 4.8s step-end infinite;
+  --animate-tear: tear 2.4s step-end infinite;
+  --animate-wink: wink 2.4s step-end infinite;
+  --animate-before-wink: before-wink 2.4s step-end infinite;
+  --animate-snore: snore 4.8s step-end infinite;
+  --animate-peek: peek 4.8s step-end infinite;
+  --animate-beat: beat 1.6s step-end infinite;
+  --animate-float-against: float-against 2.4s ease-in-out infinite;
+  --animate-shine-around: shine-around 2.4s step-end infinite;
+  --animate-shine-across: shine-across 4.8s step-end infinite;
+  --animate-trail: trail 2.4s steps(10) infinite;
+  --animate-rays: blink 2.4s steps(1) infinite;
+  --animate-wings-up: blink 0.8s steps(1) infinite;
+  --animate-wings-down: blink-opposite 0.8s steps(1) infinite;
+  --animate-fall: fall 9.6s steps(32) infinite;
+  --animate-look: look 4.8s step-end infinite;
+  --animate-eyes-closed: eyes-closed 4.8s step-end infinite;
   --animate-rise: rise 0.6s 0.45s both;
+  /* Mascot: one brace color per mood, the same in both themes. The face changes with the theme, see :root and .dark */
+  --color-mascot-idle: --theme(--color-orange-300);
+  --color-mascot-thinking: --theme(--color-cyan-400);
+  --color-mascot-happy: --theme(--color-lime-300);
+  --color-mascot-skeptical: --theme(--color-orange-400);
+  --color-mascot-sad: --theme(--color-slate-400);
+  --color-mascot-ironic: --theme(--color-purple-400);
+  --color-mascot-sleepy: --theme(--color-yellow-800);
+  /* Mascot on holidays: left and right brace */
+  --color-mascot-new-year: --theme(--color-amber-400);
+  --color-mascot-epiphany: --theme(--color-yellow-700);
+  --color-mascot-valentine-left: --theme(--color-pink-300);
+  --color-mascot-valentine-right: --theme(--color-red-600);
+  --color-mascot-womens-day-left: --theme(--color-yellow-300);
+  --color-mascot-womens-day-right: --theme(--color-green-600);
+  --color-mascot-pi-day: --theme(--color-sky-400);
+  --color-mascot-easter-left: --theme(--color-violet-300);
+  --color-mascot-easter-right: --theme(--color-emerald-300);
+  --color-mascot-liberation-left: --theme(--color-green-600);
+  --color-mascot-liberation-right: --theme(--color-red-600);
+  --color-mascot-labour-day: --theme(--color-blue-500);
+  --color-mascot-republic-day-left: --theme(--color-green-600);
+  --color-mascot-republic-day-right: --theme(--color-red-600);
+  --color-mascot-ferragosto-left: --theme(--color-orange-400);
+  --color-mascot-ferragosto-right: --theme(--color-sky-400);
+  --color-mascot-programmers-day: --theme(--color-green-400);
+  --color-mascot-halloween-left: --theme(--color-orange-400);
+  --color-mascot-halloween-right: --theme(--color-violet-500);
+  --color-mascot-birthday-left: --theme(--color-amber-400);
+  --color-mascot-birthday-right: --theme(--color-pink-300);
+  --color-mascot-christmas-left: --theme(--color-red-600);
+  --color-mascot-christmas-right: --theme(--color-green-600);
+  --color-mascot-face: var(--mascot-face);
+  --color-mascot-detail: var(--mascot-detail);
+  --color-mascot-tear: --theme(--color-sky-400);
+  --color-mascot-outline: --theme(--color-zinc-900);
+  --color-bubble: var(--bubble);
+  --color-bubble-edge: var(--bubble-edge);
+  --color-bubble-foreground: --theme(--color-zinc-900);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -104,6 +175,269 @@
   @keyframes wipe {
     to {
       transform: scaleY(0);
+    }
+  }
+
+  /* Mascot floating by one pixel of its drawing (1 of 32), while the shadow below gets smaller */
+  @keyframes float {
+    50% {
+      transform: translateY(-3.125%);
+    }
+  }
+  @keyframes float-shadow {
+    50% {
+      transform: scaleX(0.75);
+      opacity: 0.35;
+    }
+  }
+
+  /*
+    Calm eyes of the mascot: they look right, then left, then blink.
+    Inside the drawing 1px is one pixel of the mascot. While the open eyes hide, the closed ones show.
+  */
+  @keyframes look {
+    0%,
+    40%,
+    70%,
+    93% {
+      transform: none;
+      opacity: 1;
+    }
+    25% {
+      transform: translateX(1px);
+    }
+    55% {
+      transform: translateX(-1px);
+    }
+    90% {
+      opacity: 0;
+    }
+  }
+  @keyframes eyes-closed {
+    0%,
+    93% {
+      opacity: 0;
+    }
+    90% {
+      opacity: 1;
+    }
+  }
+
+  /*
+    Moods of the mascot. Everything jumps by whole pixels of the drawing, like in an old video game.
+    glance = eyes to the right, then to the left     tap = two quick taps upwards
+    hop = eyes jumping                               nudge = a brace moving sideways, see --brace in Mascot.tsx
+    sag = braces dropping a little
+  */
+  @keyframes glance {
+    0%,
+    40%,
+    70% {
+      transform: none;
+    }
+    20% {
+      transform: translateX(1px);
+    }
+    50% {
+      transform: translateX(-1px);
+    }
+  }
+  @keyframes tap {
+    0%,
+    20%,
+    40% {
+      transform: none;
+    }
+    10%,
+    30% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes hop {
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateX(var(--brace));
+    }
+  }
+  @keyframes sag {
+    50% {
+      transform: translateY(1px);
+    }
+  }
+
+  /* A tear that shows up under the eye and falls one pixel at a time */
+  @keyframes tear {
+    0%,
+    80% {
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+      transform: none;
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(1px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(2px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(4px);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(6px);
+    }
+  }
+
+  /* The wink: first the eye is open, then the winking one takes its place */
+  @keyframes wink {
+    0% {
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+  }
+  @keyframes before-wink {
+    0% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 0;
+    }
+  }
+
+  /* Sleeping: the "z" letters go up and vanish, and one eye tries to open twice, then gives up */
+  @keyframes snore {
+    0%,
+    85% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(1px);
+    }
+    35% {
+      opacity: 1;
+      transform: none;
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes peek {
+    0%,
+    62%,
+    80% {
+      opacity: 0;
+    }
+    56%,
+    68% {
+      opacity: 1;
+    }
+  }
+
+  /* Heart of Valentine's Day: two quick beats, then a pause */
+  @keyframes beat {
+    0%,
+    20%,
+    50% {
+      opacity: 0;
+    }
+    10%,
+    30% {
+      opacity: 1;
+    }
+  }
+
+  /* Opposite of float: down while the mascot goes up */
+  @keyframes float-against {
+    0%,
+    100% {
+      transform: translateY(-1px);
+    }
+    50% {
+      transform: translateY(1px);
+    }
+  }
+
+  /* A pixel of light going around the cockade, clockwise */
+  @keyframes shine-around {
+    12.5% {
+      transform: translate(1px, 1px);
+    }
+    25% {
+      transform: translate(1px, 3px);
+    }
+    37.5% {
+      transform: translate(0, 4px);
+    }
+    50% {
+      transform: translate(-2px, 4px);
+    }
+    62.5% {
+      transform: translate(-3px, 3px);
+    }
+    75% {
+      transform: translate(-3px, 1px);
+    }
+    87.5% {
+      transform: translate(-2px, 0);
+    }
+  }
+
+  /* A light that crosses the helmet, disappears at the end and starts again after a pause */
+  @keyframes shine-across {
+    50% {
+      transform: translateX(1px);
+    }
+    54% {
+      transform: translateX(2px);
+    }
+    58% {
+      transform: translateX(3px);
+    }
+    62% {
+      transform: translateX(4px);
+    }
+    66% {
+      transform: translateX(5px);
+    }
+    70% {
+      transform: translateX(6px);
+    }
+    74% {
+      opacity: 0;
+    }
+  }
+
+  /* Colored smoke sliding to the left. The wave repeats every 10 pixels, so the jump back is not visible */
+  @keyframes trail {
+    to {
+      transform: translateX(-10px);
+    }
+  }
+
+  /* Shows up when blink hides, so two drawings can take turns. Example: the wings of the bat, up and down */
+  @keyframes blink-opposite {
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Snow and confetti: down by the whole drawing, one pixel at a time. It is drawn twice, so it never runs out */
+  @keyframes fall {
+    to {
+      transform: translateY(32px);
     }
   }
 
@@ -164,6 +498,10 @@ body {
   --highlight: --theme(--color-yellow-800);
   --highlight-strong: --theme(--color-yellow-900);
   --pixel-shadow: --theme(--color-zinc-900);
+  --mascot-face: --theme(--color-zinc-900);
+  --mascot-detail: --theme(--color-zinc-500);
+  --bubble: --theme(--color-white);
+  --bubble-edge: --theme(--color-zinc-900);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -202,6 +540,10 @@ body {
   --highlight: --theme(--color-orange-300);
   --highlight-strong: --theme(--color-orange-200);
   --pixel-shadow: --theme(--color-black);
+  --mascot-face: --theme(--color-zinc-100);
+  --mascot-detail: --theme(--color-zinc-300);
+  --bubble: --theme(--color-zinc-100);
+  --bubble-edge: --theme(--color-zinc-100);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

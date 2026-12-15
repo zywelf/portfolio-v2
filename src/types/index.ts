@@ -44,3 +44,22 @@ export type Project = {
   githubUrl: string
   links?: ProjectLink[]
 }
+
+export type MascotMood = 'idle' | 'thinking' | 'happy' | 'skeptical' | 'sad' | 'ironic' | 'sleepy'
+
+export type MascotHoliday =
+  | 'newYear'
+  | 'epiphany'
+  | 'carnival'
+  | 'valentine'
+  | 'womensDay'
+  | 'piDay'
+  | 'easter'
+  | 'liberation'
+  | 'labourDay'
+  | 'republicDay'
+  | 'ferragosto'
+  | 'programmersDay'
+  | 'halloween'
+  | 'birthday'
+  | 'christmas'

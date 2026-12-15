@@ -93,5 +93,46 @@
     "try_title": "Provala",
     "try_body": "Tocca Log in e segui il tutorial. Trascina i task a destra e a sinistra, toccane uno per modificarlo e usa l'icona del sole per cambiare tema. L'app della demo è in inglese.",
     "code": "Guarda il codice su GitHub →"
+  },
+  "mascot": {
+    "label": "Mascotte del sito: una faccia tra due parentesi graffe",
+    "greeting": {
+      "hero": "Fai pure un giro. Io resto qui a guardarti.",
+      "contact": "Scrivigli pure, non morde. Io nemmeno."
+    },
+    "languageChanged": "Parlo anche italiano. Modestamente.",
+    "mood": {
+      "happy": "Fatto! Messaggio inviato.",
+      "skeptical": "Mmh… sicuro? Controlla i dati.",
+      "sad": "Ops, qualcosa è andato storto.",
+      "sleepy": "Zzz…"
+    },
+    "holiday": {
+      "newYear": "Buon anno!",
+      "epiphany": "Buona Befana!",
+      "carnival": "Buon Carnevale!",
+      "valentine": "Buon San Valentino!",
+      "womensDay": "Buona festa della donna!",
+      "piDay": "Buon Pi Day! π = 3,14…",
+      "easter": "Buona Pasqua!",
+      "liberation": "Buon 25 Aprile!",
+      "labourDay": "Buon 1° Maggio!",
+      "republicDay": "Buona Festa della Repubblica!",
+      "ferragosto": "Buon Ferragosto!",
+      "programmersDay": "Buona giornata del programmatore!",
+      "halloween": "Buon Halloween!",
+      "birthday": "Oggi è il mio compleanno!",
+      "christmas": "Buon Natale!"
+    },
+    "funFacts": [
+      "Nel 1947 trovarono un vero \"bug\" dentro un computer: era una falena.",
+      "Python prende il nome dai Monty Python, non dal serpente.",
+      "Java all'inizio si chiamava Oak.",
+      "JavaScript è stato scritto in circa 10 giorni. Si vede?",
+      "Ada Lovelace pubblicò un programma nel 1843. Senza Stack Overflow.",
+      "Il primo dominio .com è del 1985: symbolics.com.",
+      "Se non sai risolvere un bug, spiegalo a una papera di gomma. Funziona davvero.",
+      "Ci sono 10 tipi di persone: chi capisce il binario e chi no."
+    ]
   }
 }

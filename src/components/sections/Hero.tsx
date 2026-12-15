@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import Section from '../layout/Section'
 import { PIXEL_BUTTON } from '../ui/styles'
+import Mascot from '../ui/Mascot'
 import TypingTitle from '../ui/TypingTitle'
 
 export default function Hero() {
@@ -30,8 +31,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Empty space kept for the mascot and its speech bubble, added later on its own branch */}
-      <div aria-hidden="true" className="mx-auto h-104 w-full max-w-80" />
+      {/* The space above the mascot is kept for its speech bubble */}
+      <div className="mx-auto flex h-88 items-end md:h-104">
+        <Mascot place="hero" className="w-64 md:w-80" />
+      </div>
     </Section>
   )
 }
