@@ -17,10 +17,10 @@
     "title": "Informazioni",
     "subtitle": "Chi sono",
     "description": [
-      "Sono un Full Stack Web Developer specializzato nella progettazione e nello sviluppo di piattaforme SaaS B2B in ambiente di produzione.",
-      "Il mio approccio unisce l'ingegnerizzazione di architetture backend robuste alla creazione di interfacce utente fluide, data-driven e accessibili.",
-      "Ho oltre 2 anni di esperienza commerciale focalizzata su Component-Driven Architecture, ottimizzazione delle performance web (SSR/ISR) e gestione di flussi di dati complessi. Abituato a operare in team Agile (Scrum) veloci, dove la qualità del software viene garantita attraverso principi di Clean Code e Code Review costruttive.",
-      "Aperto al trasferimento internazionale e orientato alla crescita continua, con interesse crescente verso il mondo DevOps e le pratiche di ingegneria del software a larga scala."
+      "Sono un Full Stack Developer con circa 2 anni di esperienza. Ho lavorato su piattaforme web con React, Next.js, Vue e Django, seguendo le funzionalità dall'interfaccia fino al deploy.",
+      "Nell'ultimo anno mi sono avvicinato sempre di più all'AI. Sto imparando sul campo con Ava, il mio assistente che risponde alle domande sui documenti: è lì che ho capito come funzionano embedding, ricerca semantica e RAG. Il prossimo passo è creare degli agenti con LangChain, che collaborano e si controllano a vicenda.",
+      "Nel tempo libero sto progettando anche una mia AI personale, che girerà in locale: una dashboard unica da cui gestire tante funzioni diverse. Per ora è in fase di brainstorming, ed è la parte in cui mi diverto di più.",
+      "Sono aperto a lavorare da remoto o a trasferirmi, anche all'estero."
     ],
     "skills_title": "Tecnologie",
     "languages_title": "Lingue",

@@ -14,13 +14,13 @@
     "cta": "View my work"
   },
   "about": {
-    "title": "Informations",
+    "title": "About me",
     "subtitle": "About me",
     "description": [
-      "I am a Full Stack Web Developer specialized in designing and developing B2B SaaS platforms in production environments.",
-      "My approach combines the engineering of robust backend architectures with the creation of fluid, data-driven and accessible user interfaces.",
-      "I have over 2 years of commercial experience focused on Component-Driven Architecture, web performance optimization (SSR/ISR) and complex data flow management. Used to operating in fast-paced Agile (Scrum) teams, where software quality is ensured through Clean Code principles and constructive Code Reviews.",
-      "Open to international relocation and oriented toward continuous growth, with increasing interest in the DevOps world and large-scale software engineering practices."
+      "I'm a Full Stack Developer with about 2 years of experience. I've worked on web platforms with React, Next.js, Vue and Django, following features from the interface all the way to deployment.",
+      "Over the last year I've been moving closer and closer to AI. I'm learning hands-on with Ava, my assistant that answers questions about documents: that's where I understood how embeddings, semantic search and RAG work. The next step is building agents with LangChain that work together and check each other.",
+      "In my free time I'm also planning my own personal AI, which will run locally: a single dashboard to manage many different functions. It's still at the brainstorming stage, and that's the part I enjoy the most.",
+      "I'm open to working remotely or relocating, including abroad."
     ],
     "skills_title": "Technologies",
     "languages_title": "Languages",
