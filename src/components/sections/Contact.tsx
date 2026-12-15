@@ -6,7 +6,9 @@ import Section from '../layout/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
 import FormField from '../ui/FormField'
+import { PIXEL_BUTTON } from '../ui/styles'
 import { useContactForm } from '@/hooks/useContactForm'
+import { cn } from '@/lib/utils'
 import type { ContactField } from '@/lib/contact-schema'
 
 type Field = {
@@ -28,41 +30,56 @@ export default function Contact() {
   const { formData, fieldErrors, status, isLoading, setField, handleSubmit } = useContactForm()
 
   return (
-    <Section id="contact">
+    <Section id="contact" className="reveal pb-24">
       <SectionTitle>{t('title')}</SectionTitle>
-      <Card>
-        <form onSubmit={handleSubmit} className="flex flex-col">
-          {FIELDS.map((field) => {
-            const errorCode = fieldErrors[field.id]
-            return (
-              <FormField
-                key={field.id}
-                {...field}
-                label={t(field.id)}
-                value={formData[field.id]}
-                error={errorCode && t(`errors.${errorCode}`)}
-                onChange={(value) => setField(field.id, value)}
-              />
-            )
-          })}
-          <button
-            type="submit"
-            className="mt-4 px-6 py-3 rounded-full border border-teal-light text-teal-light hover:bg-teal-light hover:text-black transition-colors self-start disabled:opacity-50"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <span className="flex items-center gap-2">
-                <Loader2 size={16} className="animate-spin" />
-                {t('sending')}
-              </span>
-            ) : (
-              t('send')
-            )}
-          </button>
-          {status === 'success' && <p className="text-teal text-sm mt-2">{t('success')}</p>}
-          {status === 'error' && <p className="text-red-500 text-sm mt-2">{t('error')}</p>}
-        </form>
-      </Card>
+      <div className="flex flex-col items-center gap-10 lg:flex-row">
+        <Card className="w-full md:p-7 lg:flex-1">
+          <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-3">
+            {FIELDS.map((field) => {
+              const errorCode = fieldErrors[field.id]
+              return (
+                <FormField
+                  key={field.id}
+                  {...field}
+                  label={t(field.id)}
+                  value={formData[field.id]}
+                  error={errorCode && t(`errors.${errorCode}`)}
+                  onChange={(value) => setField(field.id, value)}
+                />
+              )
+            })}
+            <div className="col-span-full flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                className={cn(
+                  PIXEL_BUTTON,
+                  'gap-2 bg-primary px-5 text-primary-foreground disabled:pointer-events-none disabled:opacity-50'
+                )}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+                    {t('sending')}
+                  </>
+                ) : (
+                  <>
+                    {t('send')} <span aria-hidden="true">{'▶\uFE0E'}</span>
+                  </>
+                )}
+              </button>
+              {/* aria-live makes screen readers read the result out loud */}
+              <div aria-live="polite" className="text-sm font-bold">
+                {status === 'success' && <p className="text-highlight">{t('success')}</p>}
+                {status === 'error' && <p className="text-destructive">{t('error')}</p>}
+              </div>
+            </div>
+          </form>
+        </Card>
+
+        {/* Empty space kept for the mascot and its speech bubble, added later on its own branch */}
+        <div aria-hidden="true" className="h-72 w-60 shrink-0" />
+      </div>
     </Section>
   )
 }

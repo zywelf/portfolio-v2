@@ -1,5 +1,8 @@
+import { cn } from '@/lib/utils'
+
+// The border turns amber with a hard shadow while typing, and red when the field has an error
 const INPUT_CLASSNAME =
-  'bg-transparent border dark:border-white/10 border-black/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-teal-light dark:focus:border-teal-light transition-colors mb-4'
+  'min-h-11 w-full border-2 border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:shadow-pixel focus:shadow-primary aria-invalid:border-destructive'
 
 type FormFieldProps = {
   id: string
@@ -22,21 +25,28 @@ export default function FormField({
   multiline = false,
   error = '',
 }: FormFieldProps) {
+  const errorId = `${id}-error`
   const inputProps = {
     id,
     required,
     value,
     className: INPUT_CLASSNAME,
+    'aria-invalid': Boolean(error),
+    'aria-describedby': error ? errorId : undefined,
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(e.target.value),
   }
   return (
-    <>
-      <label className="text-sm text-muted-foreground mb-1" htmlFor={id}>
+    <div className={cn('flex flex-col gap-2', multiline && 'col-span-full')}>
+      <label className="text-sm font-bold text-foreground" htmlFor={id}>
         {label}
         {required && '*'}
       </label>
-      {multiline ? <textarea {...inputProps} /> : <input type={type} {...inputProps} />}
-      {error && <p className="text-red-500 text-xs -mt-3 mb-3">{error}</p>}
-    </>
+      {multiline ? <textarea rows={5} {...inputProps} /> : <input type={type} {...inputProps} />}
+      {error && (
+        <p id={errorId} className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }
