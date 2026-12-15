@@ -77,8 +77,8 @@ export default function Contact() {
           </form>
         </Card>
 
-        {/* Empty space kept for the mascot and its speech bubble, added later on its own branch */}
-        <div aria-hidden="true" className="h-72 w-60 shrink-0" />
+        {/* Empty space kept for the mascot, added later on its own branch. Desktop only: under the form it looks like a hole */}
+        <div aria-hidden="true" className="hidden h-72 w-60 shrink-0 lg:block" />
       </div>
     </Section>
   )
