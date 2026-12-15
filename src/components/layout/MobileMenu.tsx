@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import { useTranslations } from 'next-intl'
 import { NavItem } from '@/types'
@@ -35,9 +34,9 @@ export default function MobileMenu({ navItems, linkClassName }: MobileMenuProps)
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         {navItems.map((item) => (
-          <Link key={item.title} href={item.href} onClick={closeSheet} className={linkClassName}>
+          <a key={item.title} href={item.href} onClick={closeSheet} className={linkClassName}>
             {t(item.title)}
-          </Link>
+          </a>
         ))}
       </SheetContent>
     </Sheet>

@@ -43,13 +43,14 @@ export default async function TaskManagerDemoPage({ params }: Props) {
     <main
       className={`${archivo.variable} relative flex min-h-screen flex-wrap items-center justify-center gap-18 bg-background px-8 pb-14 pt-22 text-foreground`}
     >
-      <AppLink
-        href="/#projects"
+      {/* Plain <a> so the address is always /it#projects, see the note in Navbar */}
+      <a
+        href={`/${locale}#projects`}
         className="absolute left-6 top-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-teal-light"
       >
         <FiArrowLeft size={16} aria-hidden="true" />
         {t('back')}
-      </AppLink>
+      </a>
 
       <section className="flex max-w-110 flex-1 basis-80 flex-col gap-5">
         <span className="text-xs font-semibold uppercase tracking-widest text-teal-light">{t('kicker')}</span>

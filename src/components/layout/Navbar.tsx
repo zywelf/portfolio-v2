@@ -1,12 +1,13 @@
 'use client'
 import { useTranslations } from 'next-intl'
-import Link from 'next/link'
 import { NavItem } from '@/types'
 import Logo from './Logo'
 import MobileMenu from './MobileMenu'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 
+// Links to a section of the same page use a plain <a>, not next/link: when the page is opened with
+// a # already in the address, next/link adds the new one after it, like /it#about#contact
 const navItems: NavItem[] = [
   {
     title: 'about',
@@ -45,9 +46,9 @@ export default function Navbar() {
         {/* Phone: hidden. Tablet: second row, full width. Desktop: same row as the logo */}
         <div className="order-last hidden basis-full flex-wrap justify-center gap-x-7 gap-y-1 border-t-2 border-border pt-1 md:flex lg:order-none lg:grow lg:basis-auto lg:gap-x-5 lg:border-t-0 lg:pt-0">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={NAV_LINK_CLASS}>
+            <a key={item.href} href={item.href} className={NAV_LINK_CLASS}>
               {t(item.title)}
-            </Link>
+            </a>
           ))}
         </div>
 
