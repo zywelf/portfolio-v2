@@ -16,14 +16,18 @@ import {
   NodejsOriginal,
   PostgresqlOriginal,
   PrismaOriginal,
+  PytestOriginal,
   PythonOriginal,
   ReactnativeOriginal,
   ReactOriginal,
+  SqlalchemyOriginal,
   TailwindcssOriginal,
   TypescriptOriginal,
   ViteOriginal,
+  VitestOriginal,
   VuejsOriginal,
 } from 'devicons-react'
+import { SiHuggingface, SiOllama } from 'react-icons/si'
 import { Technology } from '@/types'
 
 export const TECH = {
@@ -52,8 +56,17 @@ export const TECH = {
   mysql: { name: 'MySQL', icon: MysqlOriginal },
   postgresql: { name: 'PostgreSQL', icon: PostgresqlOriginal },
   prisma: { name: 'Prisma', icon: PrismaOriginal },
+  sqlalchemy: { name: 'SQLAlchemy', icon: SqlalchemyOriginal },
+  // AI
+  ollama: { name: 'Ollama', icon: SiOllama },
+  huggingFace: { name: 'Hugging Face', icon: SiHuggingface },
+  // pgvector is an extension of PostgreSQL and has no logo of its own
+  pgvector: { name: 'pgvector', icon: PostgresqlOriginal },
   // DevOps
   docker: { name: 'Docker', icon: DockerOriginal },
   aws: { name: 'AWS', icon: AmazonwebservicesOriginalWordmark },
   git: { name: 'Git', icon: GitOriginal },
+  // Testing
+  vitest: { name: 'Vitest', icon: VitestOriginal },
+  pytest: { name: 'Pytest', icon: PytestOriginal },
 } satisfies Record<string, Technology>

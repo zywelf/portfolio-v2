@@ -9,7 +9,7 @@ type TechBadgeProps = {
 
 // Logos drawn in dark colors, hard to see on the dark theme: there we flip them to light.
 // Example: the black Next.js logo becomes white. hue-rotate keeps the original tint (AWS stays orange).
-const DARK_LOGOS = ['Next.js', 'AWS', 'Expo', 'Express', 'Prisma', 'Django', 'MySQL']
+const DARK_LOGOS = ['Next.js', 'AWS', 'Expo', 'Express', 'Prisma', 'Django', 'MySQL', 'SQLAlchemy']
 
 export default function TechBadge({ name, size = 16, icon: Icon }: TechBadgeProps) {
   return (
