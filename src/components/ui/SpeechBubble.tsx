@@ -4,30 +4,40 @@ import { cn } from '@/lib/utils'
 
 // Time between one letter and the next
 export const LETTER_MS = 35
+// Slower time for texts that repeat, like the dots while thinking
+const LOOP_LETTER_MS = 300
 
 type SpeechBubbleProps = {
   text: string
+  // Starts again from the first letter once finished. Example: "." ".." "..." "."
+  isLoop?: boolean
   className?: string
 }
 
 // Pixel speech bubble with the tip pointing down. The text is typed letter by letter, like in a terminal.
 // Hidden from screen readers, which would hear it one letter at a time: who uses it gives them the full text.
-export default function SpeechBubble({ text, className }: SpeechBubbleProps) {
+export default function SpeechBubble({ text, isLoop = false, className }: SpeechBubbleProps) {
   const [typed, setTyped] = useState(0)
 
   useEffect(() => {
     // With reduced motion the whole text appears at once
     const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const step = isStill ? text.length : 1
-    const timer = setInterval(() => setTyped((count) => Math.min(count + step, text.length)), LETTER_MS)
+    const typeNext = (count: number) => {
+      if (isStill) return text.length
+      if (count < text.length) return count + 1
+      return isLoop ? 1 : count
+    }
+    const timer = setInterval(() => setTyped(typeNext), isLoop ? LOOP_LETTER_MS : LETTER_MS)
     return () => clearInterval(timer)
-  }, [text])
+  }, [text, isLoop])
 
   return (
     <div
       aria-hidden="true"
       className={cn(
         'w-max max-w-60 bg-bubble px-3 py-2 text-center text-sm font-bold text-balance text-bubble-foreground shadow-bubble',
+        // Dots alone are tiny at the normal size
+        isLoop && 'text-3xl leading-none',
         className
       )}
     >

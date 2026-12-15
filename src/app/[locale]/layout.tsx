@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { Metadata } from 'next'
 import { HtmlLangSync } from '@/components/layout/HtmlLangSync'
+import MascotProvider from '@/components/layout/MascotProvider'
 import { SITE_URL } from '@/lib/site'
 
 type Props = {
@@ -57,7 +58,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <NextIntlClientProvider messages={messages}>
       <HtmlLangSync locale={locale} />
-      {children}
+      <MascotProvider>{children}</MascotProvider>
     </NextIntlClientProvider>
   )
 }

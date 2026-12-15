@@ -28,14 +28,18 @@ const FIELDS: Field[] = [
 
 export default function Contact() {
   const t = useTranslations('contact')
-  const { formData, fieldErrors, status, isLoading, setField, handleSubmit } = useContactForm()
+  const { formData, fieldErrors, status, isLoading, setField, handleSubmit, handleInvalid } = useContactForm()
 
   return (
     <Section id="contact" className="reveal pb-24">
       <SectionTitle>{t('title')}</SectionTitle>
       <div className="flex flex-col items-center gap-10 lg:flex-row">
         <Card className="w-full md:p-7 lg:flex-1">
-          <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-3">
+          <form
+            onSubmit={handleSubmit}
+            onInvalidCapture={handleInvalid}
+            className="grid gap-5 md:grid-cols-3"
+          >
             {FIELDS.map((field) => {
               const errorCode = fieldErrors[field.id]
               return (

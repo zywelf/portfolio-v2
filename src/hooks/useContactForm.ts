@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { useMascot } from '@/components/layout/MascotProvider'
 import type { ContactErrorCode, ContactField, ContactFormData } from '@/lib/contact-schema'
 
 type Status = 'idle' | 'success' | 'error'
@@ -29,6 +30,7 @@ function toFieldErrors(payload: unknown): FieldErrors {
 
 // Owns the contact form state and submission; rendering and translations stay in the component
 export function useContactForm() {
+  const { react } = useMascot()
   const [formData, setFormData] = useState<ContactFormData>(EMPTY_FORM_DATA)
   const [isLoading, setIsLoading] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
@@ -53,6 +55,7 @@ export function useContactForm() {
     e.preventDefault()
     setIsLoading(true)
     setFieldErrors({})
+    react('thinking')
 
     try {
       const response = await fetch('/api/send', {
@@ -64,17 +67,25 @@ export function useContactForm() {
       if (response.ok) {
         setStatus('success')
         setFormData(EMPTY_FORM_DATA)
+        react('happy')
       } else {
-        setFieldErrors(toFieldErrors(await response.json().catch(() => null)))
+        const errors = toFieldErrors(await response.json().catch(() => null))
+        setFieldErrors(errors)
         setStatus('error')
+        // Wrong data is the visitor's mistake, anything else is ours
+        react(Object.keys(errors).length > 0 ? 'skeptical' : 'sad')
       }
     } catch {
       setStatus('error')
+      react('sad')
     } finally {
       setIsLoading(false)
       resetStatusLater()
     }
   }
 
-  return { formData, fieldErrors, status, isLoading, setField, handleSubmit }
+  // The browser stops the form on its own when a field is empty or wrong, before handleSubmit
+  const handleInvalid = () => react('skeptical')
+
+  return { formData, fieldErrors, status, isLoading, setField, handleSubmit, handleInvalid }
 }

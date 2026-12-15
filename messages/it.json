@@ -100,6 +100,22 @@
       "hero": "Fai pure un giro. Io resto qui a guardarti.",
       "contact": "Scrivigli pure, non morde. Io nemmeno."
     },
-    "languageChanged": "Parlo anche italiano. Modestamente."
+    "languageChanged": "Parlo anche italiano. Modestamente.",
+    "mood": {
+      "happy": "Fatto! Messaggio inviato.",
+      "skeptical": "Mmh… sicuro? Controlla i dati.",
+      "sad": "Ops, qualcosa è andato storto.",
+      "sleepy": "Zzz…"
+    },
+    "funFacts": [
+      "Nel 1947 trovarono un vero \"bug\" dentro un computer: era una falena.",
+      "Python prende il nome dai Monty Python, non dal serpente.",
+      "Java all'inizio si chiamava Oak.",
+      "JavaScript è stato scritto in circa 10 giorni. Si vede?",
+      "Ada Lovelace pubblicò un programma nel 1843. Senza Stack Overflow.",
+      "Il primo dominio .com è del 1985: symbolics.com.",
+      "Se non sai risolvere un bug, spiegalo a una papera di gomma. Funziona davvero.",
+      "Ci sono 10 tipi di persone: chi capisce il binario e chi no."
+    ]
   }
 }

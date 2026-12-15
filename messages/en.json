@@ -100,6 +100,22 @@
       "hero": "Take a look around. I'll be here, watching.",
       "contact": "Go ahead, write. Zywel doesn't bite. Neither do I."
     },
-    "languageChanged": "I speak English too. No big deal."
+    "languageChanged": "I speak English too. No big deal.",
+    "mood": {
+      "happy": "Done! Message sent.",
+      "skeptical": "Hmm… sure? Check your details.",
+      "sad": "Oops, something went wrong.",
+      "sleepy": "Zzz…"
+    },
+    "funFacts": [
+      "In 1947 they found a real \"bug\" inside a computer: it was a moth.",
+      "Python is named after Monty Python, not the snake.",
+      "Java was first called Oak.",
+      "JavaScript was written in about 10 days. Can you tell?",
+      "Ada Lovelace published a program in 1843. Without Stack Overflow.",
+      "The first .com domain is from 1985: symbolics.com.",
+      "Can't fix a bug? Explain it to a rubber duck. It really works.",
+      "There are 10 kinds of people: those who get binary and those who don't."
+    ]
   }
 }
