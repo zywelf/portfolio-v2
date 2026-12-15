@@ -1,92 +1,71 @@
-import { MapPin, Wifi } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { useTranslations } from 'next-intl'
 import Section from '../layout/Section'
 import AppLink from '../ui/AppLink'
-import TechBadge from '../ui/TechBadge'
 import Card from '../ui/Card'
+import LevelBar from '../ui/LevelBar'
 import SectionTitle from '../ui/SectionTitle'
-import { SKILLS } from '@/data/skills'
+
+const CARD_TITLE_CLASS = 'font-heading text-2xl text-foreground'
+const SOCIAL_LINK_CLASS = 'text-foreground hover:text-highlight'
+
+// level = squares filled out of 5 in the bar
+const LANGUAGES = [
+  { key: 'italian', level: 5 },
+  { key: 'english', level: 4 },
+  { key: 'french', level: 2 },
+]
 
 export default function About() {
   const t = useTranslations('about')
   return (
-    <Section id="about">
+    <Section id="about" className="reveal">
       <SectionTitle>{t('title')}</SectionTitle>
-      <Card>
+      <div className="flex flex-col gap-8 lg:flex-row">
         {/* About me */}
-        <div className="flex flex-col gap-4">
-          <h3 className="text-lg font-semibold text-foreground">{t('subtitle')}</h3>
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
           {(t.raw('description') as string[]).map((paragraph) => (
-            <p key={paragraph} className="text-muted-foreground leading-relaxed">
+            <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
               {paragraph}
             </p>
           ))}
         </div>
 
-        <hr className="dark:border-white/10 border-black/10 my-2" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="flex flex-col gap-3">
-            {/* Languages */}
-            <h3 className="text-lg font-semibold text-foreground">{t('languages_title')}</h3>
-            <p className="text-sm">
-              <span className="text-foreground">{t('lang_italian_name')}</span>
-              <span className="text-muted-foreground"> — {t('lang_italian_level')}</span>
-            </p>
-            <p className="text-sm">
-              <span className="text-foreground">{t('lang_english_name')}</span>
-              <span className="text-muted-foreground"> — {t('lang_english_level')}</span>
-            </p>
-            <p className="text-sm">
-              <span className="text-foreground">{t('lang_french_name')}</span>
-              <span className="text-muted-foreground"> — {t('lang_french_level')}</span>
-            </p>
+        {/* Phone: one under the other. Tablet: side by side. Desktop: column on the right */}
+        <div className="grid gap-5 md:grid-cols-2 lg:w-75 lg:grid-cols-1 lg:content-start">
+          {/* Languages */}
+          <Card>
+            <h3 className={CARD_TITLE_CLASS}>{t('languages_title')}</h3>
+            {LANGUAGES.map(({ key, level }) => (
+              <p key={key} className="flex items-center gap-3 text-sm">
+                {/* Fixed width, so the levels line up in a column */}
+                <span className="w-20">{t(`lang_${key}_name`)}</span>
+                <span className="flex-1 text-highlight">{t(`lang_${key}_level`)}</span>
+                <LevelBar level={level} />
+              </p>
+            ))}
+          </Card>
 
-            {/* Devider */}
-            <h3 className="text-lg font-semibold text-foreground mt-2">{t('contact_title')}</h3>
-
-            {/* Location + Availability */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin size={16} className="text-teal" />
-              <span>{t('location')}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Wifi size={16} className="text-teal" />
-              <span>{t('availability')}</span>
-            </div>
-
-            {/* Social */}
-            <div className="flex items-center gap-4 mt-2">
-              <AppLink
-                href="https://github.com/zywelf"
-                className="text-muted-foreground hover:text-teal-light transition-colors"
-              >
-                <FaGithub size={24} />
+          {/* Location, availability and social links */}
+          <Card>
+            <h3 className={CARD_TITLE_CLASS}>{t('contact_title')}</h3>
+            <p className="text-sm">{t('location')}</p>
+            <p className="text-sm text-highlight-strong">{t('availability')}</p>
+            <div className="mt-1 flex items-center gap-4">
+              <AppLink href="https://github.com/zywelf" aria-label="GitHub" className={SOCIAL_LINK_CLASS}>
+                <FaGithub size={24} aria-hidden="true" />
               </AppLink>
               <AppLink
                 href="https://linkedin.com/in/zywel-fankam"
-                className="text-muted-foreground hover:text-teal-light transition-colors"
+                aria-label="LinkedIn"
+                className={SOCIAL_LINK_CLASS}
               >
-                <FaLinkedin size={24} />
+                <FaLinkedin size={24} aria-hidden="true" />
               </AppLink>
             </div>
-          </div>
-          {/* Technologies */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-lg font-semibold text-foreground">{t('skills_title')}</h3>
-            {SKILLS.map((item) => (
-              <div key={item.category} className="flex flex-col gap-2">
-                <p className="text-xs text-muted-foreground uppercase tracking-widest">{item.category}</p>
-                <div className="flex flex-wrap gap-2">
-                  {item.skills.map((skill) => (
-                    <TechBadge key={skill.name} name={skill.name} icon={skill.icon} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          </Card>
         </div>
-      </Card>
+      </div>
     </Section>
   )
 }

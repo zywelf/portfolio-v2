@@ -1,6 +1,4 @@
 import { useTranslations } from 'next-intl'
-import { FiExternalLink } from 'react-icons/fi'
-import { FaGithub } from 'react-icons/fa'
 import Section from '../layout/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
@@ -8,42 +6,33 @@ import TechBadge from '../ui/TechBadge'
 import AppLink from '../ui/AppLink'
 import { PROJECTS } from '@/data/projects'
 
-const LINK_CLASS = 'text-muted-foreground hover:text-teal-light transition-colors'
+const LINK_CLASS = 'text-sm font-bold text-highlight hover:text-highlight-strong'
 
 export default function Projects() {
   const t = useTranslations('projects')
   return (
-    <Section id="projects">
+    <Section id="projects" className="reveal">
       <SectionTitle>{t('title')}</SectionTitle>
-      <div className="flex flex-col gap-6">
+      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((item) => (
           <Card key={item.title}>
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
-              <div className="flex items-center gap-8">
-                {item.links?.map((link) => (
-                  <AppLink
-                    key={link.href}
-                    href={link.href}
-                    className={`flex items-center gap-1.5 text-sm ${LINK_CLASS}`}
-                  >
-                    <FiExternalLink size={16} aria-hidden="true" />
-                    {t(link.label)}
-                  </AppLink>
-                ))}
-                <AppLink
-                  href={item.githubUrl}
-                  className={LINK_CLASS}
-                  aria-label={`${item.title} - source code`}
-                >
-                  <FaGithub size={24} />
-                </AppLink>
-              </div>
-            </div>
-            <p className="text-muted-foreground leading-relaxed mb-2">{t(item.description)}</p>
-            <div className="flex flex-wrap gap-2 mt-2">
+            <h3 className="font-heading text-3xl text-foreground">{item.title}</h3>
+            {/* grow pushes badges and links to the bottom, so they line up across cards in the same row */}
+            <p className="grow text-sm leading-relaxed text-muted-foreground">{t(item.description)}</p>
+            <div className="flex flex-wrap gap-1.5">
               {item.technologies.map((tech) => (
                 <TechBadge key={tech.name} name={tech.name} icon={tech.icon} />
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <AppLink href={item.githubUrl} className={LINK_CLASS} aria-label={`GitHub - ${item.title}`}>
+                GitHub →
+              </AppLink>
+              {item.links?.map((link) => (
+                <AppLink key={link.href} href={link.href} className={LINK_CLASS}>
+                  {t(link.label)} {/* ︎ keeps the triangle as plain text, or iPhones show an emoji */}
+                  <span aria-hidden="true">{'▶︎'}</span>
+                </AppLink>
               ))}
             </div>
           </Card>

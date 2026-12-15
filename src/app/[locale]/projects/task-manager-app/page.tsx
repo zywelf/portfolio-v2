@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { Archivo } from 'next/font/google'
 import { getTranslations } from 'next-intl/server'
-import { FiArrowLeft } from 'react-icons/fi'
 import AppLink from '@/components/ui/AppLink'
+import Card from '@/components/ui/Card'
 import TaskAppDemo from '@/components/demos/task-manager/TaskAppDemo'
 import TechBadge from '@/components/ui/TechBadge'
 import { PROJECTS } from '@/data/projects'
@@ -41,42 +41,44 @@ export default async function TaskManagerDemoPage({ params }: Props) {
 
   return (
     <main
-      className={`${archivo.variable} relative flex min-h-screen flex-wrap items-center justify-center gap-18 bg-background px-8 pb-14 pt-22 text-foreground`}
+      className={`${archivo.variable} relative flex min-h-screen flex-wrap items-center justify-center gap-18 bg-background px-6 pt-24 pb-16 text-foreground`}
     >
-      <AppLink
-        href="/#projects"
-        className="absolute left-6 top-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-teal-light"
+      {/* Plain <a> so the address is always /it#projects, see the note in Navbar */}
+      <a
+        href={`/${locale}#projects`}
+        className="absolute top-6 left-6 text-sm font-bold text-muted-foreground hover:text-highlight"
       >
-        <FiArrowLeft size={16} aria-hidden="true" />
-        {t('back')}
-      </AppLink>
+        <span aria-hidden="true">←</span> {t('back')}
+      </a>
 
-      <section className="flex max-w-110 flex-1 basis-80 flex-col gap-5">
-        <span className="text-xs font-semibold uppercase tracking-widest text-teal-light">{t('kicker')}</span>
-        <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">Task Manager</h1>
-        <p className="text-lg leading-normal text-muted-foreground text-pretty">{t('intro')}</p>
+      <section className="flex max-w-115 flex-1 basis-80 animate-rise flex-col gap-5 motion-reduce:animate-none">
+        <span className="text-xs font-bold tracking-widest text-highlight-strong uppercase">
+          {t('kicker')}
+        </span>
+        <h1 className="font-heading text-6xl leading-none sm:text-7xl">
+          Task <span className="text-highlight">Manager</span>
+        </h1>
+        <p className="leading-relaxed text-pretty text-muted-foreground">{t('intro')}</p>
         <div className="flex flex-wrap gap-2">
           {project?.technologies.map((tech) => (
             <TechBadge key={tech.name} name={tech.name} icon={tech.icon} />
           ))}
         </div>
-        <div className="mt-2 flex flex-col gap-2 rounded-2xl border border-border bg-card px-5 py-4.5">
-          <span className="text-base font-extrabold">{t('try_title')}</span>
-          <span className="text-base leading-normal text-muted-foreground">{t('try_body')}</span>
-        </div>
+        <Card className="gap-2">
+          <h2 className="font-heading text-2xl">{t('try_title')}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t('try_body')}</p>
+        </Card>
         {project && (
           <AppLink
             href={project.githubUrl}
-            className="text-base font-semibold text-teal-light hover:text-teal"
+            className="self-start text-sm font-bold text-highlight hover:text-highlight-strong"
           >
             {t('code')}
           </AppLink>
         )}
       </section>
 
-      <div className="flex-none rounded-4xl ring-1 ring-border shadow-2xl shadow-teal-light/10">
-        <TaskAppDemo />
-      </div>
+      <TaskAppDemo />
     </main>
   )
 }

@@ -9,18 +9,18 @@
   },
   "hero": {
     "title": "Full Stack Developer",
-    "subtitle": "Front to back, pixel to server.",
-    "description": "Hi, I'm Zywel I build the Frontend you see and the Backend that powers it.",
+    "subtitle": "New level unlocked: AI.",
+    "description": "I'm Zywel. I like knowing how things work under the hood: that's how I went from frontend to backend, and from backend to AI. Here's what I've built along the way.",
     "cta": "View my work"
   },
   "about": {
-    "title": "Informations",
+    "title": "About me",
     "subtitle": "About me",
     "description": [
-      "I am a Full Stack Web Developer specialized in designing and developing B2B SaaS platforms in production environments.",
-      "My approach combines the engineering of robust backend architectures with the creation of fluid, data-driven and accessible user interfaces.",
-      "I have over 2 years of commercial experience focused on Component-Driven Architecture, web performance optimization (SSR/ISR) and complex data flow management. Used to operating in fast-paced Agile (Scrum) teams, where software quality is ensured through Clean Code principles and constructive Code Reviews.",
-      "Open to international relocation and oriented toward continuous growth, with increasing interest in the DevOps world and large-scale software engineering practices."
+      "I'm a Full Stack Developer with about 2 years of experience. I've worked on web platforms with React, Next.js, Vue and Django, following features from the interface all the way to deployment.",
+      "Over the last year I've been moving closer and closer to AI. I'm learning hands-on with Ava, my assistant that answers questions about documents: that's where I understood how embeddings, semantic search and RAG work. The next step is building agents with LangChain that work together and check each other.",
+      "In my free time I'm also planning my own personal AI, which will run locally: a single dashboard to manage many different functions. It's still at the brainstorming stage, and that's the part I enjoy the most.",
+      "I'm open to working remotely or relocating, including abroad."
     ],
     "skills_title": "Technologies",
     "languages_title": "Languages",
@@ -53,7 +53,7 @@
   },
   "projects": {
     "title": "Projects",
-    "ava_description": "My first AI project, built from scratch: a full-stack document assistant that lets you upload files and find them by meaning, not just by exact words. FastAPI backend with PostgreSQL and pgvector for semantic search, React and TypeScript frontend, fully containerized with Docker.",
+    "ava_description": "My first AI project, built from scratch: an assistant that answers questions about your documents and cites its sources, and says so when it can't find the answer. It searches by meaning with embeddings and pgvector and runs a local LLM (RAG). FastAPI and PostgreSQL backend, React and TypeScript frontend.",
     "vue_store_description": "E-commerce single page application with a product catalogue, URL-driven category filtering, product detail page, cart and light/dark theme. Design system built with CSS custom properties and unit tests with Vitest.",
     "task_manager_app_description": "A React Native mobile app for task management with JWT authentication, swipe gestures, dark/light theme and bilingual support. Built with Expo, TypeScript and connected to the Task Manager API backend.",
     "task_manager_description": "A RESTful API for task management built with Node.js, Express, and TypeScript. It features JWT authentication, robust input validation using Zod, and a PostgreSQL database managed via Prisma ORM. The project follows clean architecture principles and is fully containerized with Docker for seamless deployment.",
@@ -82,6 +82,9 @@
       "tooLong": "Text too long",
       "invalidEmail": "Invalid email"
     }
+  },
+  "footer": {
+    "made_with": "made with <braces></braces> and lots of coffee"
   },
   "task_manager_demo": {
     "back": "Back to projects",

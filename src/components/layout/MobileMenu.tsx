@@ -1,19 +1,19 @@
 'use client'
 
-import Link from 'next/link'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import { useTranslations } from 'next-intl'
 import { NavItem } from '@/types'
 import { Menu } from 'lucide-react'
 import { useState } from 'react'
-import LanguageToggle from './LanguageToggle'
-import ThemeToggle from './ThemeToggle'
+import { cn } from '@/lib/utils'
+import { PIXEL_BUTTON } from '../ui/styles'
 
 type MobileMenuProps = {
   navItems: NavItem[]
+  linkClassName?: string
 }
 
-export default function MobileMenu({ navItems }: MobileMenuProps) {
+export default function MobileMenu({ navItems, linkClassName }: MobileMenuProps) {
   const t = useTranslations('nav')
   const [isOpen, setIsOpen] = useState(false)
 
@@ -23,29 +23,21 @@ export default function MobileMenu({ navItems }: MobileMenuProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger>
-        <Menu size={24} />
+      <SheetTrigger aria-label="Menu" className={cn(PIXEL_BUTTON, 'bg-card px-3 text-foreground')}>
+        <Menu size={20} aria-hidden="true" />
       </SheetTrigger>
-      <SheetContent className="p-4 backdrop-blur-md bg-background/80" showCloseButton={false}>
-        <SheetTitle>
-          <span className="text-foreground font-semibold tracking-tight">
-            Zywel<span className="text-teal-light">.</span>
-          </span>
-        </SheetTitle>
+      {/* Opens right under the bar, which is 70px tall on phones (top-17.5) */}
+      <SheetContent
+        side="top"
+        className="gap-0 border-border bg-background px-6 pt-2 pb-4 shadow-none data-[side=top]:top-17.5 data-[side=top]:border-b-2"
+        showCloseButton={false}
+      >
+        <SheetTitle className="sr-only">Menu</SheetTitle>
         {navItems.map((item) => (
-          <Link
-            key={item.title}
-            href={item.href}
-            onClick={closeSheet}
-            className="text-sm text-muted-foreground hover:text-teal-light transition-colors"
-          >
+          <a key={item.title} href={item.href} onClick={closeSheet} className={linkClassName}>
             {t(item.title)}
-          </Link>
+          </a>
         ))}
-        <div className="flex items-center gap-3">
-          <LanguageToggle className="hover:text-teal-light" />
-          <ThemeToggle className="hover:text-teal-light" />
-        </div>
       </SheetContent>
     </Sheet>
   )

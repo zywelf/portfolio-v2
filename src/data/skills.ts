@@ -17,10 +17,22 @@ export const SKILLS: SkillCategory[] = [
   },
   {
     category: 'Backend',
-    skills: [TECH.django, TECH.nodejs, TECH.python, TECH.mysql, TECH.postgresql],
+    skills: [TECH.python, TECH.django, TECH.fastapi, TECH.nodejs, TECH.express],
   },
   {
-    category: 'DevOps',
-    skills: [TECH.docker, TECH.aws, TECH.git],
+    category: 'AI',
+    skills: [TECH.ollama, TECH.huggingFace, TECH.pgvector],
+  },
+  {
+    category: 'Database',
+    skills: [TECH.postgresql, TECH.mysql, TECH.prisma, TECH.sqlalchemy],
+  },
+  {
+    category: 'Mobile',
+    skills: [TECH.reactNative, TECH.expo, TECH.flutter, TECH.dart],
+  },
+  {
+    category: 'DevOps & Testing',
+    skills: [TECH.docker, TECH.aws, TECH.git, TECH.vitest, TECH.pytest],
   },
 ]

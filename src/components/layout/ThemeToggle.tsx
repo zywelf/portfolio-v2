@@ -2,7 +2,9 @@
 import { useTheme } from 'next-themes'
 import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
+import { Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { PIXEL_BUTTON } from '../ui/styles'
 
 // true on the client, false during SSR: avoids rendering the wrong icon before the theme is known
 const useMounted = () =>
@@ -37,9 +39,9 @@ export default function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className={cn('text-muted-foreground transition-colors cursor-pointer', className)}
+      className={cn(PIXEL_BUTTON, className)}
     >
-      {isDark ? '☀️' : '🌙'}
+      {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   )
 }
