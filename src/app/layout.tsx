@@ -1,3 +1,4 @@
+import PixelWipe from '@/components/layout/PixelWipe'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { JetBrains_Mono, Pixelify_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
     >
       <body>
+        <PixelWipe />
         <Analytics />
         <SpeedInsights />
         <ThemeProvider>{children}</ThemeProvider>

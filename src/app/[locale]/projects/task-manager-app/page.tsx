@@ -51,7 +51,7 @@ export default async function TaskManagerDemoPage({ params }: Props) {
         <span aria-hidden="true">←</span> {t('back')}
       </a>
 
-      <section className="flex max-w-115 flex-1 basis-80 flex-col gap-5">
+      <section className="flex max-w-115 flex-1 basis-80 animate-rise flex-col gap-5 motion-reduce:animate-none">
         <span className="text-xs font-bold tracking-widest text-highlight-strong uppercase">
           {t('kicker')}
         </span>

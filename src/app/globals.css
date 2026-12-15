@@ -45,6 +45,8 @@
   --shadow-pixel-hover: 7px 7px 0 var(--pixel-shadow);
   --animate-blink: blink 1s steps(1) infinite;
   --animate-level-fill: level-fill 5s infinite;
+  --animate-wipe: wipe 0.45s steps(5) both;
+  --animate-rise: rise 0.6s 0.45s both;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -60,6 +62,21 @@
   @keyframes blink {
     50% {
       opacity: 0;
+    }
+  }
+
+  /* One column of the pixel curtain shown when a page opens: it shrinks away in 5 jumps */
+  @keyframes wipe {
+    to {
+      transform: scaleY(0);
+    }
+  }
+
+  /* Content that fades in from below, after the pixel curtain is gone */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
     }
   }
 

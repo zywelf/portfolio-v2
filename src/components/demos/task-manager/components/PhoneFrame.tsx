@@ -4,7 +4,7 @@ const SIDE_BUTTON = 'absolute w-1 bg-zinc-600'
 // The screen is 390px wide, and shrinks together with the body on small phones
 export default function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative w-full max-w-105.5 rounded-phone border-4 border-zinc-600 bg-black p-2 sm:p-3">
+    <div className="relative w-full max-w-105.5 animate-rise motion-reduce:animate-none rounded-phone border-4 border-zinc-600 bg-black p-2 sm:p-3">
       {/* Left: silent switch, volume up, volume down. Right: power */}
       <span aria-hidden="true" className={`${SIDE_BUTTON} top-28 -left-2 h-8 rounded-l-sm`} />
       <span aria-hidden="true" className={`${SIDE_BUTTON} top-44 -left-2 h-14 rounded-l-sm`} />
