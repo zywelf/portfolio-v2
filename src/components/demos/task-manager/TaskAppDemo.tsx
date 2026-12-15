@@ -5,6 +5,7 @@ import { useTasks } from './hooks/useTasks'
 import { useToast } from './hooks/useToast'
 import { useTutorial } from './hooks/useTutorial'
 import { useSwipe } from './hooks/useSwipe'
+import PhoneFrame from './components/PhoneFrame'
 import StatusBar from './components/StatusBar'
 import AuthScreen from './components/AuthScreen'
 import TasksScreen from './components/TasksScreen'
@@ -97,9 +98,9 @@ export default function TaskAppDemo() {
   const detailTask = tasks.find((t) => t.id === detailId)
 
   return (
-    <div className="box-border w-103.5 rounded-4xl bg-neutral-950 p-3 shadow-2xl">
+    <PhoneFrame>
       <div
-        className={`${dark ? 'tm-dark' : 'tm-light'} relative flex h-211 font-demo w-97.5 select-none flex-col overflow-hidden rounded-3xl bg-tm-bg text-tm-text transition-colors duration-300`}
+        className={`${dark ? 'tm-dark' : 'tm-light'} relative flex h-211 w-full font-demo select-none flex-col overflow-hidden rounded-phone-screen bg-tm-bg text-tm-text transition-colors duration-300`}
       >
         <StatusBar accent={screen === 'tasks'} />
 
@@ -159,6 +160,6 @@ export default function TaskAppDemo() {
 
         {infoOpen && <InfoDialog onClose={() => setInfoOpen(false)} onReplay={replayTutorial} />}
       </div>
-    </div>
+    </PhoneFrame>
   )
 }

@@ -35,7 +35,7 @@ export default function FilterBar({
           <button
             key={key}
             onClick={() => onFilterChange(key)}
-            className={`-mb-0.5 mr-5.5 flex cursor-pointer items-center gap-1.5 border-b-3 text-base font-extrabold ${filter === key ? 'border-tm-accent text-tm-text' : 'border-transparent text-tm-muted'}`}
+            className={`-mb-0.5 mr-3 flex cursor-pointer items-center gap-1.5 border-b-3 text-base font-extrabold sm:mr-5.5 ${filter === key ? 'border-tm-accent text-tm-text' : 'border-transparent text-tm-muted'}`}
           >
             {FILTER_LABELS[key]}
             <span className="text-xs font-normal">{counts[key]}</span>

@@ -52,10 +52,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  /* Old brand colors: still used by the sections not restyled yet, removed at the end of the redesign */
-  --color-teal-light: #2dd4bf;
-  --color-teal: #0d9488;
-  --color-teal-dark: #0f766e;
+  /* Round corners of the demo smartphone: the body, and the screen inside it */
+  --radius-phone: 3.5rem;
+  --radius-phone-screen: 2.75rem;
 
   /* On/off blink of a text cursor, like the one in a terminal */
   @keyframes blink {
