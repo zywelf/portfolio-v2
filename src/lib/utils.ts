@@ -10,3 +10,8 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+export function isOnScreen(element: Element) {
+  const box = element.getBoundingClientRect()
+  return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight
+}

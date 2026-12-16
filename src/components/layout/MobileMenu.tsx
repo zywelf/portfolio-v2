@@ -2,14 +2,13 @@
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import { useTranslations } from 'next-intl'
-import { NavItem } from '@/types'
 import { Menu } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { PIXEL_BUTTON } from '../ui/styles'
 
 type MobileMenuProps = {
-  navItems: NavItem[]
+  navItems: string[]
   linkClassName?: string
 }
 
@@ -34,8 +33,8 @@ export default function MobileMenu({ navItems, linkClassName }: MobileMenuProps)
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         {navItems.map((item) => (
-          <a key={item.title} href={item.href} onClick={closeSheet} className={linkClassName}>
-            {t(item.title)}
+          <a key={item} href={`#${item}`} onClick={closeSheet} className={linkClassName}>
+            {t(item)}
           </a>
         ))}
       </SheetContent>

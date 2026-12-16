@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Section from '../layout/Section'
 import Card from '../ui/Card'
 import SectionTitle from '../ui/SectionTitle'
-import TechBadge from '../ui/TechBadge'
+import TechList from '../ui/TechList'
 import { SKILLS } from '@/data/skills'
 
 export default function Skills() {
@@ -15,11 +15,7 @@ export default function Skills() {
         {SKILLS.map((item) => (
           <Card key={item.category}>
             <h3 className="text-base font-bold text-highlight-strong">{item.category}</h3>
-            <div className="flex flex-wrap gap-2">
-              {item.skills.map((skill) => (
-                <TechBadge key={skill.name} name={skill.name} icon={skill.icon} />
-              ))}
-            </div>
+            <TechList technologies={item.skills} />
           </Card>
         ))}
       </div>

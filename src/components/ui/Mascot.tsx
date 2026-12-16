@@ -19,25 +19,17 @@ const BRACE_COLORS: Record<MascotMood, string> = {
   sleepy: 'fill-mascot-sleepy',
 }
 
-// How each mood floats: happy is quick, sad and sleepy are slow
-const FLOAT: Record<MascotMood, string> = {
-  idle: 'motion-safe:animate-float',
-  thinking: 'motion-safe:animate-float',
-  happy: 'motion-safe:animate-float-fast',
-  skeptical: 'motion-safe:animate-float',
-  sad: 'motion-safe:animate-float-slow',
-  ironic: 'motion-safe:animate-float',
-  sleepy: 'motion-safe:animate-float-slow',
+const FLOAT_SPEED = {
+  normal: { mascot: 'motion-safe:animate-float', shadow: 'motion-safe:animate-float-shadow' },
+  fast: { mascot: 'motion-safe:animate-float-fast', shadow: 'motion-safe:animate-float-shadow-fast' },
+  slow: { mascot: 'motion-safe:animate-float-slow', shadow: 'motion-safe:animate-float-shadow-slow' },
 }
 
-const FLOAT_SHADOW: Record<MascotMood, string> = {
-  idle: 'motion-safe:animate-float-shadow',
-  thinking: 'motion-safe:animate-float-shadow',
-  happy: 'motion-safe:animate-float-shadow-fast',
-  skeptical: 'motion-safe:animate-float-shadow',
-  sad: 'motion-safe:animate-float-shadow-slow',
-  ironic: 'motion-safe:animate-float-shadow',
-  sleepy: 'motion-safe:animate-float-shadow-slow',
+// The moods that are not here float at normal speed
+const MOOD_SPEED: Partial<Record<MascotMood, keyof typeof FLOAT_SPEED>> = {
+  happy: 'fast',
+  sad: 'slow',
+  sleepy: 'slow',
 }
 
 // What moves in each mood. The keys are the characters of the drawings in data/mascot.ts, "extra" is for the
@@ -112,12 +104,12 @@ function BraceBlocks({ rows, brace, colors }: { rows: string[]; brace: string; c
   })
 }
 
-// Something worn on a holiday. It is drawn on the whole square, so it starts from its corner
+// Something worn on a holiday. It is drawn on the whole square, so it starts from its left side
 function Accessory({ layer, outline = 'fill-mascot-outline' }: { layer?: Layer; outline?: string }) {
   if (!layer) return null
   const parts = drawPixels(layer.rows)
   return (
-    <g transform="translate(-3 -4)">
+    <g transform={`translate(-3 ${layer.top - 4})`}>
       {Object.entries(layer.colors).map(([char, color]) => (
         <Part key={char} part={parts[char]} color={color} outline={outline} className={layer.moves?.[char]} />
       ))}
@@ -143,11 +135,11 @@ export default function Mascot({ place, className }: MascotProps) {
   const parts = drawPixels(outfit?.snow ? addSnow(drawing) : drawing)
   const extras = drawPixels(MASCOT_EXTRAS[mood] ?? [])
   const moves = MOVES[mood]
+  const speed = FLOAT_SPEED[MOOD_SPEED[mood] ?? 'normal']
   // Over a mask the eyes are always white, with no outline: dark ones would get lost in it
   const eyes = outfit?.behindFace
     ? { color: 'fill-zinc-100', outline: 'hidden' }
     : { color: 'fill-mascot-face' }
-  const falling = drawPixels(outfit?.falling?.rows ?? [])
   // On holidays the first mascot gives its wishes instead of the usual greeting
   const sayHello = () => greet(holiday && place === 'hero' ? t(`holiday.${holiday}`) : t(`greeting.${place}`))
 
@@ -171,10 +163,10 @@ export default function Mascot({ place, className }: MascotProps) {
           className="absolute top-0 left-0 w-full"
         >
           <g className="motion-safe:animate-fall">
-            {Object.entries(falling).map(([char, { fill }]) => (
-              <g key={char} className={outfit.falling?.colors[char]}>
-                <path d={fill} />
-                <path d={fill} transform="translate(0 -32)" />
+            {outfit.falling.map(({ x, y, color }) => (
+              <g key={`${x}-${y}`} className={color}>
+                <rect x={x} y={y} width={1} height={1} />
+                <rect x={x} y={y - 32} width={1} height={1} />
               </g>
             ))}
           </g>
@@ -194,7 +186,7 @@ export default function Mascot({ place, className }: MascotProps) {
           aria-hidden="true"
           viewBox="-3 -4 32 32"
           shapeRendering="crispEdges"
-          className={cn('w-full', FLOAT[mood])}
+          className={cn('w-full', speed.mascot)}
         >
           {[
             { brace: '{', snow: '[', color: outfit?.left },
@@ -221,13 +213,14 @@ export default function Mascot({ place, className }: MascotProps) {
           <Part part={extras['o']} {...eyes} className={cn('opacity-0', moves.extra)} />
           <Part part={extras['t']} color="fill-mascot-tear" className={cn('opacity-0', moves.extra)} />
           <Accessory layer={outfit?.accessory} />
+          <Accessory layer={outfit?.nearby} />
           <Accessory layer={outfit?.details} outline="hidden" />
         </svg>
         <svg
           aria-hidden="true"
           viewBox="0 0 16 3"
           shapeRendering="crispEdges"
-          className={cn('-mt-[10%] w-1/2 fill-border opacity-60', FLOAT_SHADOW[mood])}
+          className={cn('-mt-[10%] w-1/2 fill-border opacity-60', speed.shadow)}
         >
           <path d="M4 0h8v1h-8zM1 1h14v1h-14zM4 2h8v1h-8z" />
         </svg>

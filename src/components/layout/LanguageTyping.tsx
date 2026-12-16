@@ -1,6 +1,7 @@
 'use client'
 import { useLayoutEffect } from 'react'
 import { useParams } from 'next/navigation'
+import { isOnScreen } from '@/lib/utils'
 
 const DURATION_MS = 900
 
@@ -18,11 +19,6 @@ function getTextNodes() {
   return nodes
 }
 
-function isOnScreen(node: Text) {
-  const box = node.parentElement?.getBoundingClientRect()
-  return !!box && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight
-}
-
 /** Call it right before changing language, so we know later which texts are new */
 export function rememberTexts() {
   oldTexts = new Set(getTextNodes().map((node) => node.data))
@@ -32,7 +28,9 @@ export function rememberTexts() {
 // The real text is never touched: we only paint the letters still to be typed as invisible, so the
 // page doesn't jump and screen readers get the whole text. Styles: ::highlight() in globals.css
 function typeNewTexts(known: Set<string>) {
-  const nodes = getTextNodes().filter((node) => !known.has(node.data) && isOnScreen(node))
+  const nodes = getTextNodes().filter((node) => {
+    return !known.has(node.data) && node.parentElement && isOnScreen(node.parentElement)
+  })
   const start = performance.now()
   let frame = 0
 

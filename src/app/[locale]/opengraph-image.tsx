@@ -1,7 +1,9 @@
 import { ImageResponse } from 'next/og'
+import { LEFT_BRACE, RIGHT_BRACE } from '@/components/layout/Logo'
+import { SITE_TITLE } from '@/lib/site'
 
 // Preview shown when the site link is shared, for example on LinkedIn or WhatsApp
-export const alt = 'Zywel Fankam | Full Stack Developer'
+export const alt = SITE_TITLE
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -14,10 +16,6 @@ const COLORS = {
   muted: '#9f9fa9',
   amber: '#ffb86a',
 }
-
-// Same braces as the site logo (see Logo.tsx)
-const LEFT_BRACE = 'M1 0h2v1h-2zM1 1h1v3h-1zM0 4h1v2h-1zM1 6h1v3h-1zM1 9h2v1h-2z'
-const RIGHT_BRACE = 'M0 0h2v1h-2zM1 1h1v3h-1zM2 4h1v2h-1zM1 6h1v3h-1zM0 9h2v1h-2z'
 
 function Brace({ path }: { path: string }) {
   return (

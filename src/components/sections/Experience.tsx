@@ -1,6 +1,6 @@
 import Section from '../layout/Section'
 import { useTranslations } from 'next-intl'
-import TechBadge from '../ui/TechBadge'
+import TechList from '../ui/TechList'
 import Card from '../ui/Card'
 import SectionTitle from '../ui/SectionTitle'
 import { EXPERIENCES } from '@/data/experience'
@@ -33,11 +33,7 @@ export default function Experience() {
             </ul>
 
             {/* Technologies */}
-            <div className="flex flex-wrap gap-2">
-              {job.technologies.map((item) => (
-                <TechBadge key={item.name} icon={item.icon} name={item.name} />
-              ))}
-            </div>
+            <TechList technologies={job.technologies} />
           </Card>
         ))}
       </div>

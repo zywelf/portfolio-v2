@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { getSwitchedLanguage, setSwitchedLanguage } from '@/lib/language-switch'
+import { isOnScreen } from '@/lib/utils'
 import type { MascotHoliday, MascotMood } from '@/types'
 import { LETTER_MS } from '../ui/SpeechBubble'
 
@@ -67,10 +68,7 @@ function drawCard(total: number) {
 // True when the visitor can see at least one mascot
 function isMascotOnScreen() {
   if (document.hidden) return false
-  return [...document.querySelectorAll('[data-mascot]')].some((mascot) => {
-    const box = mascot.getBoundingClientRect()
-    return box.bottom > 0 && box.top < window.innerHeight
-  })
+  return [...document.querySelectorAll('[data-mascot]')].some(isOnScreen)
 }
 
 type MascotProviderProps = {

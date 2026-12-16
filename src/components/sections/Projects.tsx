@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Section from '../layout/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
-import TechBadge from '../ui/TechBadge'
+import TechList from '../ui/TechList'
 import AppLink from '../ui/AppLink'
 import { PROJECTS } from '@/data/projects'
 
@@ -19,11 +19,7 @@ export default function Projects() {
             <h3 className="font-heading text-3xl text-foreground">{item.title}</h3>
             {/* grow pushes badges and links to the bottom, so they line up across cards in the same row */}
             <p className="grow text-sm leading-relaxed text-muted-foreground">{t(item.description)}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {item.technologies.map((tech) => (
-                <TechBadge key={tech.name} name={tech.name} icon={tech.icon} />
-              ))}
-            </div>
+            <TechList technologies={item.technologies} className="gap-1.5" />
             <div className="flex flex-wrap gap-4">
               <AppLink href={item.githubUrl} className={LINK_CLASS} aria-label={`GitHub - ${item.title}`}>
                 GitHub →
