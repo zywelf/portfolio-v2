@@ -3,12 +3,12 @@ import { getTranslations } from 'next-intl/server'
 import AppLink from '@/components/ui/AppLink'
 import Card from '@/components/ui/Card'
 import TaskAppDemo from '@/components/demos/task-manager/TaskAppDemo'
-import TechBadge from '@/components/ui/TechBadge'
+import TechList from '@/components/ui/TechList'
 import { PROJECTS } from '@/data/projects'
 import { archivo } from '@/fonts/archivo'
 
 // Same entry as the project card on the home page, which links to this demo
-const project = PROJECTS.find((p) => p.links?.some((link) => link.href === '/projects/task-manager-app'))
+const project = PROJECTS.find((item) => item.title === 'Task Manager APP')
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -53,11 +53,7 @@ export default async function TaskManagerDemoPage({ params }: Props) {
           Task <span className="text-highlight">Manager</span>
         </h1>
         <p className="leading-relaxed text-pretty text-muted-foreground">{t('intro')}</p>
-        <div className="flex flex-wrap gap-2">
-          {project?.technologies.map((tech) => (
-            <TechBadge key={tech.name} name={tech.name} icon={tech.icon} />
-          ))}
-        </div>
+        {project && <TechList technologies={project.technologies} />}
         <Card className="gap-2">
           <h2 className="font-heading text-2xl">{t('try_title')}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{t('try_body')}</p>

@@ -7,7 +7,7 @@ import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
 import Mascot from '../ui/Mascot'
 import FormField from '../ui/FormField'
-import { PIXEL_BUTTON } from '../ui/styles'
+import { PIXEL_BUTTON, PLAY_ICON } from '../ui/styles'
 import { useContactForm } from '@/hooks/useContactForm'
 import { cn } from '@/lib/utils'
 import type { ContactField } from '@/lib/contact-schema'
@@ -70,7 +70,7 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
-                    {t('send')} <span aria-hidden="true">{'▶\uFE0E'}</span>
+                    {t('send')} <span aria-hidden="true">{PLAY_ICON}</span>
                   </>
                 )}
               </button>

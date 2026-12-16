@@ -1,20 +1,20 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { it: `${SITE_URL}/it`, en: `${SITE_URL}/en` }
-  const demoLanguages = {
-    it: `${SITE_URL}/it/projects/task-manager-app`,
-    en: `${SITE_URL}/en/projects/task-manager-app`,
-  }
+const DEMO_PATH = '/projects/task-manager-app'
+
+// One page in both languages, each version linked to the other. The path of the home is empty
+function getPageEntries(path: string) {
+  const it = `${SITE_URL}/it${path}`
+  const en = `${SITE_URL}/en${path}`
+  const alternates = { languages: { it, en } }
 
   return [
-    { url: `${SITE_URL}/it`, lastModified: new Date(), alternates: { languages } },
-    { url: `${SITE_URL}/en`, lastModified: new Date(), alternates: { languages } },
-    ...(['it', 'en'] as const).map((l) => ({
-      url: `${SITE_URL}/${l}/projects/task-manager-app`,
-      lastModified: new Date(),
-      alternates: { languages: demoLanguages },
-    })),
+    { url: it, lastModified: new Date(), alternates },
+    { url: en, lastModified: new Date(), alternates },
   ]
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [...getPageEntries(''), ...getPageEntries(DEMO_PATH)]
 }

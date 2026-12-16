@@ -18,13 +18,16 @@ const LANGUAGES = [
 
 export default function About() {
   const t = useTranslations('about')
+  // t.raw gives the list as it is, t() can only give one text
+  const paragraphs: string[] = t.raw('description')
+
   return (
     <Section id="about" className="reveal">
       <SectionTitle>{t('title')}</SectionTitle>
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* About me */}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
-          {(t.raw('description') as string[]).map((paragraph) => (
+          {paragraphs.map((paragraph) => (
             <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
               {paragraph}
             </p>

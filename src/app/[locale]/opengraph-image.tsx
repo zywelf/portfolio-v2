@@ -28,20 +28,29 @@ function Brace({ path }: { path: string }) {
 // Gets a font file from Google Fonts. If it fails the image is still drawn, with the default font
 async function loadFont(name: string) {
   try {
-    const css = await fetch(`https://fonts.googleapis.com/css2?family=${name.replaceAll(' ', '+')}`, {
+    const family = name.replaceAll(' ', '+')
+    const cssResponse = await fetch(`https://fonts.googleapis.com/css2?family=${family}`, {
       cache: 'force-cache',
-    }).then((res) => res.text())
-    const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1]
-    if (!url) return []
-    const res = await fetch(url, { cache: 'force-cache' })
-    return res.ok ? [{ name, data: await res.arrayBuffer() }] : []
+    })
+    const css = await cssResponse.text()
+
+    // Google answers with some CSS. The font file is the address inside "src: url(...)"
+    const match = css.match(/src: url\((.+?)\) format\('truetype'\)/)
+    if (!match) return null
+
+    const fontResponse = await fetch(match[1], { cache: 'force-cache' })
+    if (!fontResponse.ok) return null
+
+    return { name, data: await fontResponse.arrayBuffer() }
   } catch {
-    return []
+    return null
   }
 }
 
 export default async function OpengraphImage() {
-  const fonts = (await Promise.all([loadFont('Jersey 10'), loadFont('JetBrains Mono')])).flat()
+  const loadedFonts = await Promise.all([loadFont('Jersey 10'), loadFont('JetBrains Mono')])
+  // Without the ones that failed
+  const fonts = loadedFonts.filter((font) => font !== null)
 
   return new ImageResponse(
     <div
@@ -79,6 +88,6 @@ export default async function OpengraphImage() {
         <div style={{ fontSize: 28, marginTop: 12, color: COLORS.muted }}>React · Next.js · Django · AI</div>
       </div>
     </div>,
-    { ...size, fonts: fonts.length ? fonts : undefined }
+    { ...size, fonts: fonts.length > 0 ? fonts : undefined }
   )
 }

@@ -4,6 +4,7 @@ import SectionTitle from '../ui/SectionTitle'
 import Card from '../ui/Card'
 import TechList from '../ui/TechList'
 import AppLink from '../ui/AppLink'
+import { PLAY_ICON } from '../ui/styles'
 import { PROJECTS } from '@/data/projects'
 
 const LINK_CLASS = 'text-sm font-bold text-highlight hover:text-highlight-strong'
@@ -26,8 +27,7 @@ export default function Projects() {
               </AppLink>
               {item.links?.map((link) => (
                 <AppLink key={link.href} href={link.href} className={LINK_CLASS}>
-                  {t(link.label)} {/* ︎ keeps the triangle as plain text, or iPhones show an emoji */}
-                  <span aria-hidden="true">{'▶︎'}</span>
+                  {t(link.label)} <span aria-hidden="true">{PLAY_ICON}</span>
                 </AppLink>
               ))}
             </div>

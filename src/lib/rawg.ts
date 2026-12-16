@@ -42,5 +42,5 @@ export async function searchGames(titles: string[]): Promise<Game[]> {
       }
     })
   )
-  return results.filter((game): game is Game => game !== null)
+  return results.filter((game) => game !== null)
 }
