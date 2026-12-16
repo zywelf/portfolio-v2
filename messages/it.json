@@ -5,7 +5,7 @@
     "projects": "Progetti",
     "contact": "Contattami",
     "hobbies": "Hobby",
-    "language": "IT"
+    "change_theme": "Cambia tema"
   },
   "hero": {
     "title": "Full Stack Developer",
@@ -15,7 +15,6 @@
   },
   "about": {
     "title": "Informazioni",
-    "subtitle": "Chi sono",
     "description": [
       "Sono un Full Stack Developer con circa 2 anni di esperienza. Ho lavorato su piattaforme web con React, Next.js, Vue e Django, seguendo le funzionalità dall'interfaccia fino al deploy.",
       "Nell'ultimo anno mi sono avvicinato sempre di più all'AI. Sto imparando sul campo con Ava, il mio assistente che risponde alle domande sui documenti: è lì che ho capito come funzionano embedding, ricerca semantica e RAG. Il prossimo passo è creare degli agenti con LangChain, che collaborano e si controllano a vicenda.",

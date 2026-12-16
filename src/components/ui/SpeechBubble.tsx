@@ -22,12 +22,16 @@ export default function SpeechBubble({ text, isLoop = false, className }: Speech
   useEffect(() => {
     // With reduced motion the whole text appears at once
     const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const typeNext = (count: number) => {
-      if (isStill) return text.length
-      if (count < text.length) return count + 1
-      return isLoop ? 1 : count
+
+    const typeLetter = () => {
+      setTyped((prev) => {
+        if (isStill) return text.length
+        if (prev < text.length) return prev + 1
+        return isLoop ? 1 : prev
+      })
     }
-    const timer = setInterval(() => setTyped(typeNext), isLoop ? LOOP_LETTER_MS : LETTER_MS)
+
+    const timer = setInterval(typeLetter, isLoop ? LOOP_LETTER_MS : LETTER_MS)
     return () => clearInterval(timer)
   }, [text, isLoop])
 

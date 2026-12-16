@@ -6,3 +6,6 @@ export const PIXEL_BUTTON =
 // Width of one game in the Hobbies carousel: 2 per view on phones, 3 on tablets, 5 on desktop.
 // The padding leaves room for the card shadow, which the carousel would otherwise cut off.
 export const GAME_SLIDE = 'shrink-0 basis-1/2 px-2.5 py-2 sm:basis-1/3 lg:basis-1/5'
+
+// The invisible \uFE0E keeps the triangle as plain text, or iPhones show an emoji
+export const PLAY_ICON = '▶\uFE0E'

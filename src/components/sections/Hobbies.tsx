@@ -1,13 +1,11 @@
 'use client'
-import { useTranslations } from 'next-intl'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel'
 import Autoplay from 'embla-carousel-autoplay'
-import Section from '../layout/Section'
 import Card from '../ui/Card'
-import SectionTitle from '../ui/SectionTitle'
 import { GAME_SLIDE } from '../ui/styles'
 import Image from 'next/image'
 import { EmptyState } from './EmptyStateHobbies'
+import HobbiesLayout from './HobbiesLayout'
 import type { Game } from '@/types'
 
 const ARROW_CLASS =
@@ -18,13 +16,8 @@ interface HobbiesProps {
 }
 
 export default function Hobbies({ games }: HobbiesProps) {
-  const t = useTranslations('hobbies')
-
   return (
-    <Section id="hobbies" className="reveal">
-      <SectionTitle>
-        {t('title')} <span className="text-2xl text-muted-foreground">/ {t('games')}</span>
-      </SectionTitle>
+    <HobbiesLayout>
       {games.length === 0 ? (
         <EmptyState />
       ) : (
@@ -66,6 +59,6 @@ export default function Hobbies({ games }: HobbiesProps) {
           <CarouselNext className={`${ARROW_CLASS} right-0 xl:-right-12`} />
         </Carousel>
       )}
-    </Section>
+    </HobbiesLayout>
   )
 }

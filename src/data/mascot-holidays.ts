@@ -1,41 +1,39 @@
 import type { MascotHoliday } from '@/types'
 
 export type Layer = {
-  // Same idea as data/mascot.ts, one character per pixel, but on the whole 32x32 square
+  // Row of the 32x32 square where the drawing starts
+  top: number
+  // One character per pixel, like in mascot.ts
   rows: string[]
-  // Tailwind class for each character. The last one is drawn on top of the others
+  // Color of each character. The last one is drawn on top
   colors: Record<string, string>
-  // Characters that move, with their animation
+  // Animation of the characters that move
   moves?: Record<string, string>
 }
 
 type Outfit = {
-  // Colors of the braces, they replace the one of the mood.
-  // With more than one color the brace is made of blocks, two pixels tall each, and the colors repeat
+  // Colors of the braces. With more than one, the brace is made of colored blocks
   left: string | string[]
   right: string | string[]
-  // Worn by the mascot: it floats with it
+  // Worn by the mascot. Example: a hat
   accessory?: Layer
-  // Same, but drawn under the eyes and the mouth. Example: a mask
+  // Next to the mascot. Example: a broom
+  nearby?: Layer
+  // Under the eyes and the mouth. Example: a mask
   behindFace?: Layer
-  // Small things drawn on top, without outline. Example: pink cheeks, or a light on the accessory
+  // On top and without outline. Example: pink cheeks
   details?: Layer
-  // Falls around the mascot, from the top of the square to the bottom, and starts again
-  falling?: Layer
-  // Color of the snow lying on top of the braces
+  // Snow or confetti, one pixel each
+  falling?: { x: number; y: number; color: string }[]
+  // Color of the snow on the braces
   snow?: string
-}
-
-const CONFETTI_COLORS = {
-  r: 'fill-red-600',
-  g: 'fill-green-600',
-  b: 'fill-sky-400',
-  p: 'fill-pink-300',
-  y: 'fill-amber-400',
 }
 
 // Slowly moves by one pixel to the right and back
 const SWAY = '[--brace:1px] motion-safe:animate-nudge'
+
+// White snow would not show on the light theme, so there it is light blue
+const SNOWFLAKE_COLOR = 'fill-sky-300 dark:fill-slate-200'
 
 // How the mascot dresses on each holiday. The face always follows the mood, the holiday only adds to it
 export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
@@ -44,10 +42,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-new-year',
     // Party hat: t = tip, g = gold stripes, p = pink stripes
     accessory: {
+      top: 3,
       rows: [
-        '',
-        '',
-        '',
         '...............tt',
         '...............gg',
         '...............pp',
@@ -57,51 +53,24 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
       ],
       colors: { g: 'fill-amber-300', p: 'fill-pink-300', t: 'fill-cyan-400' },
     },
-    falling: {
-      rows: [
-        '',
-        '',
-        '',
-        '',
-        '..p',
-        '........................r',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '............................g',
-        '.....b',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '.............................g',
-        '',
-        '.r',
-        '',
-        '',
-        '........p',
-        '',
-        '..........................b',
-      ],
-      colors: CONFETTI_COLORS,
-    },
+    falling: [
+      { x: 2, y: 4, color: 'fill-pink-300' },
+      { x: 24, y: 5, color: 'fill-red-600' },
+      { x: 28, y: 16, color: 'fill-green-600' },
+      { x: 5, y: 17, color: 'fill-sky-400' },
+      { x: 29, y: 23, color: 'fill-green-600' },
+      { x: 1, y: 25, color: 'fill-red-600' },
+      { x: 8, y: 28, color: 'fill-pink-300' },
+      { x: 26, y: 30, color: 'fill-sky-400' },
+    ],
   },
   epiphany: {
     left: 'fill-mascot-epiphany',
     right: 'fill-mascot-epiphany',
-    // Witch hat: h = cloth, p = patch, b = orange band, t = tip. Broom: d = stick, e = straw
+    // Witch hat: h = cloth, p = patch, b = orange band, t = tip
     accessory: {
+      top: 2,
       rows: [
-        '',
-        '',
         '..................ttt',
         '.................ttt',
         '...............hhh',
@@ -109,21 +78,15 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
         '.............hpphhh',
         '............bbbbbbbb',
         '.........hhhhhhhhhhhhhh',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
+      ],
+      colors: { h: 'fill-zinc-600', p: 'fill-yellow-700', b: 'fill-orange-400', t: 'fill-zinc-600' },
+      moves: { t: SWAY },
+    },
+    // Broom: d = stick, e = straw
+    nearby: {
+      top: 24,
+      // prettier-ignore
+      rows: [
         '.........dd',
         '.......dd',
         '.....dd',
@@ -131,15 +94,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
         'eee',
         'eeee',
       ],
-      colors: {
-        h: 'fill-zinc-600',
-        p: 'fill-yellow-700',
-        b: 'fill-orange-400',
-        d: 'fill-yellow-900',
-        e: 'fill-yellow-300',
-        t: 'fill-zinc-600',
-      },
-      moves: { t: SWAY, d: SWAY, e: SWAY },
+      colors: { d: 'fill-yellow-900', e: 'fill-yellow-300' },
+      moves: { d: SWAY, e: SWAY },
     },
   },
   carnival: {
@@ -148,17 +104,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: ['fill-blue-600', 'fill-green-600', 'fill-red-600', 'fill-yellow-300'],
     // Mask: m = purple cloth, f = gold details
     behindFace: {
+      top: 10,
       rows: [
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
         '........mfmmmmmmmmmmmmfm',
         '.........mmmmmmffmmmmmm',
         '.........mmmmmmmmmmmmmm',
@@ -167,52 +114,25 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
       ],
       colors: { m: 'fill-violet-500', f: 'fill-amber-400' },
     },
-    falling: {
-      rows: [
-        '',
-        '',
-        '',
-        '',
-        '..p',
-        '........................r',
-        '',
-        '',
-        '',
-        '...........................y',
-        '',
-        '',
-        '...y',
-        '',
-        '',
-        '',
-        '............................g',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '.............................g',
-        '',
-        '.r',
-        '',
-        '',
-        '........p',
-        '',
-        '..........................b',
-      ],
-      colors: CONFETTI_COLORS,
-    },
+    falling: [
+      { x: 2, y: 4, color: 'fill-pink-300' },
+      { x: 24, y: 5, color: 'fill-red-600' },
+      { x: 27, y: 9, color: 'fill-amber-400' },
+      { x: 3, y: 12, color: 'fill-amber-400' },
+      { x: 28, y: 16, color: 'fill-green-600' },
+      { x: 29, y: 23, color: 'fill-green-600' },
+      { x: 1, y: 25, color: 'fill-red-600' },
+      { x: 8, y: 28, color: 'fill-pink-300' },
+      { x: 26, y: 30, color: 'fill-sky-400' },
+    ],
   },
   valentine: {
     left: 'fill-mascot-valentine-left',
     right: 'fill-mascot-valentine-right',
     // s = small heart going up, h = big heart
     accessory: {
+      top: 3,
       rows: [
-        '',
-        '',
-        '',
         '.........................h.h',
         '........................hhhhh',
         '.........................hhh',
@@ -226,9 +146,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     },
     // b = the pixels that make the big heart bigger at each beat, c = cheeks
     details: {
+      top: 2,
       rows: [
-        '',
-        '',
         '........................bb.bb',
         '.......................bb.b.bb',
         '.......................b.....b',
@@ -252,9 +171,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-womens-day-right',
     // Mimosa: f = flowers, g = stems
     accessory: {
+      top: 2,
       rows: [
-        '',
-        '',
         '.................fff',
         '.................fffff',
         '................ffg.ff',
@@ -272,10 +190,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-pi-day',
     // The golden letter goes down while the mascot goes up
     accessory: {
+      top: 3,
       rows: [
-        '',
-        '',
-        '',
         '............pppppppp',
         '.............p...p',
         '.............p...p',
@@ -289,10 +205,10 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
   easter: {
     left: 'fill-mascot-easter-left',
     right: 'fill-mascot-easter-right',
-    // Bunny ears: w = white, p = pink, the capital ones are the tip that bends. Egg: e = shell, d = dots
+    // Bunny ears: w = white, p = pink, the capital ones are the tip that bends
     accessory: {
+      top: 1,
       rows: [
-        '',
         '...........www....WWW',
         '...........wpw....WPW',
         '...........wpw....WPW',
@@ -301,35 +217,26 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
         '...........wpw....wpw',
         '...........wpw....wpw',
         '...........www....www',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '..........................ee',
-        '.........................edde',
-        '.........................eeee',
-        '..........................ee',
       ],
       colors: {
         w: 'fill-zinc-100',
         p: 'fill-pink-300',
         W: 'fill-zinc-100',
         P: 'fill-pink-300',
-        e: 'fill-emerald-300',
-        d: 'fill-pink-300',
       },
-      moves: { W: SWAY, P: SWAY, e: SWAY, d: SWAY },
+      moves: { W: SWAY, P: SWAY },
+    },
+    // Egg: e = shell, d = dots
+    nearby: {
+      top: 24,
+      rows: [
+        '..........................ee',
+        '.........................edde',
+        '.........................eeee',
+        '..........................ee',
+      ],
+      colors: { e: 'fill-emerald-300', d: 'fill-pink-300' },
+      moves: { e: SWAY, d: SWAY },
     },
   },
   liberation: {
@@ -337,9 +244,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-liberation-right',
     // Italian cockade: r = red, w = white, g = green
     accessory: {
+      top: 2,
       rows: [
-        '',
-        '',
         '..............rrr',
         '.............rwwwr',
         '.............rwgwr',
@@ -350,7 +256,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     },
     // A light that runs around the red ring
     details: {
-      rows: ['', '', '................s'],
+      top: 2,
+      rows: ['................s'],
       colors: { s: 'fill-red-200' },
       moves: { s: 'motion-safe:animate-shine-around' },
     },
@@ -360,11 +267,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-labour-day',
     // Safety helmet: h = shell, b = brim
     accessory: {
+      top: 4,
       rows: [
-        '',
-        '',
-        '',
-        '',
         '............hhhhhhhh',
         '...........hhhhhhhhhh',
         '...........hhhhhhhhhh',
@@ -375,7 +279,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     },
     // A light that slides over the helmet
     details: {
-      rows: ['', '', '', '', '', '.............s', '.............s'],
+      top: 5,
+      rows: ['.............s', '.............s'],
       colors: { s: 'fill-zinc-100' },
       moves: { s: 'motion-safe:animate-shine-across' },
     },
@@ -386,8 +291,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     // Colored smoke of the Italian air show: green, white and red.
     // It is 10 pixels wider than the square, so it can slide to the left without showing where it ends
     accessory: {
+      top: 1,
       rows: [
-        '',
         'gg.....ggggg.....ggggg.....ggggg.....ggggg',
         'wwgggggwwwwwgggggwwwwwgggggwwwwwgggggwwwww',
         'rrwwwwwrrrrrwwwwwrrrrrwwwwwrrrrrwwwwwrrrrr',
@@ -406,8 +311,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-ferragosto-right',
     // Sun: s = disc, r = rays. Sunglasses: f = frame, l = lenses
     accessory: {
+      top: 1,
       rows: [
-        '',
         '........................r....r',
         '.........................ssss',
         '.........................ssss',
@@ -432,29 +337,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-programmers-day',
     // Cup: w = china, c = coffee
     accessory: {
+      top: 22,
       rows: [
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
         '.............wcccw',
         '.............wwwwww',
         '.............wwwww.w',
@@ -465,25 +349,9 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     },
     // Steam going up
     details: {
+      top: 18,
+      // prettier-ignore
       rows: [
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
         '...............s',
         '..............s',
         '...............s',
@@ -497,8 +365,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     right: 'fill-mascot-halloween-right',
     // Pumpkin: p = skin, d = dark lines, s = stem. Bat: b = body, u = wings up, n = wings down
     accessory: {
+      top: 1,
       rows: [
-        '',
         '...............ss',
         '...............ss',
         '............pppppppp...uu...uu',
@@ -525,8 +393,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     // Candle: c = wax, k = pink stripes, f = flame, t = its tip.
     // Left balloon: l, with h = light and s = string. Right balloon: r, with p = light and q = string
     accessory: {
+      top: 1,
       rows: [
-        '',
         '................t',
         '...............ff',
         '...............ff........rrrr',
@@ -569,9 +437,8 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
     snow: 'fill-slate-200',
     // Hat: h = red cloth, t = white trim, p = pompon
     accessory: {
+      top: 2,
       rows: [
-        '',
-        '',
         '.....................pp',
         '..................hhhpp',
         '................hhhhh',
@@ -583,43 +450,18 @@ export const MASCOT_OUTFITS: Record<MascotHoliday, Outfit> = {
       colors: { h: 'fill-red-500', t: 'fill-zinc-100', p: 'fill-zinc-100' },
       moves: { p: 'motion-safe:animate-sag' },
     },
-    // Snowflakes: white would not show on the light theme, so there they are light blue
-    falling: {
-      rows: [
-        '....................f',
-        '.......f',
-        '',
-        '',
-        '',
-        '...........................f',
-        '..f',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '............................f',
-        '',
-        '',
-        '',
-        '',
-        '.f',
-        '..............................f',
-        '',
-        '',
-        '....f',
-        '',
-        '',
-        '.............................f',
-        '',
-        '',
-        '...f',
-        '',
-        '',
-        '.........................f',
-      ],
-      colors: { f: 'fill-sky-300 dark:fill-slate-200' },
-    },
+    falling: [
+      { x: 20, y: 0, color: SNOWFLAKE_COLOR },
+      { x: 7, y: 1, color: SNOWFLAKE_COLOR },
+      { x: 27, y: 5, color: SNOWFLAKE_COLOR },
+      { x: 2, y: 6, color: SNOWFLAKE_COLOR },
+      { x: 28, y: 13, color: SNOWFLAKE_COLOR },
+      { x: 1, y: 18, color: SNOWFLAKE_COLOR },
+      { x: 30, y: 19, color: SNOWFLAKE_COLOR },
+      { x: 4, y: 22, color: SNOWFLAKE_COLOR },
+      { x: 29, y: 25, color: SNOWFLAKE_COLOR },
+      { x: 3, y: 28, color: SNOWFLAKE_COLOR },
+      { x: 25, y: 31, color: SNOWFLAKE_COLOR },
+    ],
   },
 }

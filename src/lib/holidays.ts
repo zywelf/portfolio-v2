@@ -3,7 +3,9 @@ import type { MascotHoliday } from '@/types'
 const DAY_MS = 24 * 60 * 60 * 1000
 
 // Days are plain numbers, so they are easy to add and compare. Example: christmas + 1 is December 26
-const toDay = (year: number, month: number, day: number) => Date.UTC(year, month - 1, day) / DAY_MS
+function toDay(year: number, month: number, day: number) {
+  return Date.UTC(year, month - 1, day) / DAY_MS
+}
 
 // Easter Sunday changes every year. This is the "anonymous Gregorian" formula, it works for any year
 function getEaster(year: number) {
@@ -23,49 +25,61 @@ function getEaster(year: number) {
   return toDay(year, Math.floor(n / 31), (n % 31) + 1)
 }
 
-type Period = { holiday: MascotHoliday; first: number; last: number }
+type Period = {
+  holiday: MascotHoliday
+  first: number
+  last: number
+}
+
+// Without the last day, the holiday lasts one day only
+function createPeriod(holiday: MascotHoliday, first: number, last = first): Period {
+  return { holiday, first, last }
+}
 
 function getPeriods(year: number): Period[] {
   const easter = getEaster(year)
   // Last day of Carnival, always 47 days before Easter
   const shroveTuesday = easter - 47
 
-  const period = (holiday: MascotHoliday, first: number, last = first): Period => ({ holiday, first, last })
-
   return [
-    period('newYear', toDay(year, 1, 1), toDay(year, 1, 5)),
-    period('epiphany', toDay(year, 1, 6)),
-    period('carnival', shroveTuesday - 5, shroveTuesday),
-    period('valentine', toDay(year, 2, 14)),
-    period('womensDay', toDay(year, 3, 8)),
-    period('piDay', toDay(year, 3, 14)),
+    createPeriod('newYear', toDay(year, 1, 1), toDay(year, 1, 5)),
+    createPeriod('epiphany', toDay(year, 1, 6)),
+    createPeriod('carnival', shroveTuesday - 5, shroveTuesday),
+    createPeriod('valentine', toDay(year, 2, 14)),
+    createPeriod('womensDay', toDay(year, 3, 8)),
+    createPeriod('piDay', toDay(year, 3, 14)),
     // From Palm Sunday to Easter Monday
-    period('easter', easter - 7, easter + 1),
-    period('liberation', toDay(year, 4, 25)),
-    period('labourDay', toDay(year, 5, 1)),
-    period('republicDay', toDay(year, 6, 2)),
-    period('ferragosto', toDay(year, 8, 10), toDay(year, 8, 20)),
+    createPeriod('easter', easter - 7, easter + 1),
+    createPeriod('liberation', toDay(year, 4, 25)),
+    createPeriod('labourDay', toDay(year, 5, 1)),
+    createPeriod('republicDay', toDay(year, 6, 2)),
+    createPeriod('ferragosto', toDay(year, 8, 10), toDay(year, 8, 20)),
     // Day number 256 of the year: September 13, or 12 in leap years
-    period('programmersDay', toDay(year, 1, 1) + 255),
-    period('halloween', toDay(year, 10, 25), toDay(year, 10, 31)),
-    period('birthday', toDay(year, 12, 1), toDay(year, 12, 9)),
-    period('christmas', toDay(year, 12, 10), toDay(year, 12, 31)),
+    createPeriod('programmersDay', toDay(year, 1, 1) + 255),
+    createPeriod('halloween', toDay(year, 10, 25), toDay(year, 10, 31)),
+    createPeriod('birthday', toDay(year, 12, 1), toDay(year, 12, 9)),
+    createPeriod('christmas', toDay(year, 12, 10), toDay(year, 12, 31)),
   ]
 }
 
-/**
- * The holiday of a given moment, or null on normal days. The day is the one in Italy, wherever the server is.
- * When two holidays share a day the shortest wins. Example: Valentine's Day during Carnival.
- */
+// Today's date in Italy, wherever the server is. Example: [2026, 12, 25]
+function getItalianDate(date: Date) {
+  // The en-CA format is "2026-12-25"
+  const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' })
+  const parts = formatter.format(date).split('-')
+  return parts.map((part) => Number(part))
+}
+
+// The holiday of a given moment, or null on normal days
 export function getHoliday(date: Date): MascotHoliday | null {
-  // "2026-12-25"
-  const [year, month, day] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' })
-    .format(date)
-    .split('-')
-    .map(Number)
+  const [year, month, day] = getItalianDate(date)
   const today = toDay(year, month, day)
 
-  const active = getPeriods(year).filter(({ first, last }) => today >= first && today <= last)
-  active.sort((a, b) => a.last - a.first - (b.last - b.first))
-  return active[0]?.holiday ?? null
+  const activePeriods = getPeriods(year).filter((period) => today >= period.first && today <= period.last)
+  if (activePeriods.length === 0) return null
+
+  // When two holidays share a day the shortest wins. Example: Valentine's Day during Carnival
+  const getLength = (period: Period) => period.last - period.first
+  activePeriods.sort((a, b) => getLength(a) - getLength(b))
+  return activePeriods[0].holiday
 }

@@ -1,7 +1,9 @@
 import { ImageResponse } from 'next/og'
+import { LEFT_BRACE, RIGHT_BRACE } from '@/components/layout/Logo'
+import { SITE_TITLE } from '@/lib/site'
 
 // Preview shown when the site link is shared, for example on LinkedIn or WhatsApp
-export const alt = 'Zywel Fankam | Full Stack Developer'
+export const alt = SITE_TITLE
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -15,10 +17,6 @@ const COLORS = {
   amber: '#ffb86a',
 }
 
-// Same braces as the site logo (see Logo.tsx)
-const LEFT_BRACE = 'M1 0h2v1h-2zM1 1h1v3h-1zM0 4h1v2h-1zM1 6h1v3h-1zM1 9h2v1h-2z'
-const RIGHT_BRACE = 'M0 0h2v1h-2zM1 1h1v3h-1zM2 4h1v2h-1zM1 6h1v3h-1zM0 9h2v1h-2z'
-
 function Brace({ path }: { path: string }) {
   return (
     <svg width={54} height={180} viewBox="0 0 3 10" fill={COLORS.amber} shapeRendering="crispEdges">
@@ -30,20 +28,29 @@ function Brace({ path }: { path: string }) {
 // Gets a font file from Google Fonts. If it fails the image is still drawn, with the default font
 async function loadFont(name: string) {
   try {
-    const css = await fetch(`https://fonts.googleapis.com/css2?family=${name.replaceAll(' ', '+')}`, {
+    const family = name.replaceAll(' ', '+')
+    const cssResponse = await fetch(`https://fonts.googleapis.com/css2?family=${family}`, {
       cache: 'force-cache',
-    }).then((res) => res.text())
-    const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1]
-    if (!url) return []
-    const res = await fetch(url, { cache: 'force-cache' })
-    return res.ok ? [{ name, data: await res.arrayBuffer() }] : []
+    })
+    const css = await cssResponse.text()
+
+    // Google answers with some CSS. The font file is the address inside "src: url(...)"
+    const match = css.match(/src: url\((.+?)\) format\('truetype'\)/)
+    if (!match) return null
+
+    const fontResponse = await fetch(match[1], { cache: 'force-cache' })
+    if (!fontResponse.ok) return null
+
+    return { name, data: await fontResponse.arrayBuffer() }
   } catch {
-    return []
+    return null
   }
 }
 
 export default async function OpengraphImage() {
-  const fonts = (await Promise.all([loadFont('Jersey 10'), loadFont('JetBrains Mono')])).flat()
+  const loadedFonts = await Promise.all([loadFont('Jersey 10'), loadFont('JetBrains Mono')])
+  // Without the ones that failed
+  const fonts = loadedFonts.filter((font) => font !== null)
 
   return new ImageResponse(
     <div
@@ -81,6 +88,6 @@ export default async function OpengraphImage() {
         <div style={{ fontSize: 28, marginTop: 12, color: COLORS.muted }}>React · Next.js · Django · AI</div>
       </div>
     </div>,
-    { ...size, fonts: fonts.length ? fonts : undefined }
+    { ...size, fonts: fonts.length > 0 ? fonts : undefined }
   )
 }

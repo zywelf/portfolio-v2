@@ -5,7 +5,7 @@ import { connection } from 'next/server'
 import { HtmlLangSync } from '@/components/layout/HtmlLangSync'
 import MascotProvider from '@/components/layout/MascotProvider'
 import { getHoliday } from '@/lib/holidays'
-import { SITE_URL } from '@/lib/site'
+import { SITE_TITLE, SITE_URL } from '@/lib/site'
 
 type Props = {
   children: React.ReactNode
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: 'Zywel Fankam | Full Stack Developer',
+    title: SITE_TITLE,
     description,
     keywords: [
       'Full Stack Developer',
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     authors: [{ name: 'Zywel Fankam' }],
     openGraph: {
-      title: 'Zywel Fankam | Full Stack Developer',
+      title: SITE_TITLE,
       description,
       url: `/${locale}`,
       siteName: 'Zywel Fankam Portfolio',
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Zywel Fankam | Full Stack Developer',
+      title: SITE_TITLE,
       description,
     },
   }

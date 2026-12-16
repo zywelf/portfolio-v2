@@ -161,16 +161,17 @@ export const MASCOT_DRAWINGS: Record<MascotMood, string[]> = {
 }
 
 /*
-  Extra pixels that only show at some moments of the animation, drawn over the mascot in the same position.
+  Extra pixels that only show at some moments of the animation, drawn over the mascot.
+  "top" is the row of the mascot where they start.
   Example: the closed eyes of the calm mascot appear for a moment when it blinks.
 */
-export const MASCOT_EXTRAS: Partial<Record<MascotMood, string[]>> = {
+export const MASCOT_EXTRAS: Partial<Record<MascotMood, { top: number; rows: string[] }>> = {
   // Closed eyes
-  idle: ['', '', '', '', '', '', '', '', '.........oo....oo'],
+  idle: { top: 8, rows: ['.........oo....oo'] },
   // A tear under the right eye
-  sad: ['', '', '', '', '', '', '', '', '', '', '................t'],
+  sad: { top: 10, rows: ['................t'] },
   // The right eye before the wink
-  ironic: ['', '', '', '', '', '', '', '', '...............oo', '...............oo', '...............oo'],
+  ironic: { top: 8, rows: ['...............oo', '...............oo', '...............oo'] },
   // The right eye trying to open
-  sleepy: ['', '', '', '', '', '', '', '', '...............oo', '...............oo'],
+  sleepy: { top: 8, rows: ['...............oo', '...............oo'] },
 }

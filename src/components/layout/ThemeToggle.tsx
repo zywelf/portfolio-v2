@@ -1,47 +1,41 @@
 'use client'
 import { useTheme } from 'next-themes'
-import { useSyncExternalStore } from 'react'
+import { useTranslations } from 'next-intl'
 import { flushSync } from 'react-dom'
 import { Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PIXEL_BUTTON } from '../ui/styles'
 
-// true on the client, false during SSR: avoids rendering the wrong icon before the theme is known
-const useMounted = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  )
-
 export default function ThemeToggle({ className }: { className?: string }) {
+  const t = useTranslations('nav')
   const { resolvedTheme, setTheme } = useTheme()
-  const mounted = useMounted()
 
-  if (!mounted) return null
+  const switchTheme = () => {
+    const newTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
 
-  const isDark = resolvedTheme === 'dark'
-
-  const toggleTheme = () => {
-    const next = isDark ? 'light' : 'dark'
-    // Browsers without View Transitions just switch instantly
+    // Old browsers change the theme without the fade
     if (!document.startViewTransition) {
-      setTheme(next)
+      setTheme(newTheme)
       return
     }
-    // flushSync applies the new theme class inside the callback, so the browser
-    // snapshots the "after" state and cross-fades to it (timing lives in globals.css)
-    document.startViewTransition(() => flushSync(() => setTheme(next)))
+
+    // The browser takes a picture before and after this function, and fades from one to the other.
+    // flushSync makes React change the theme right away, so it is ready for the second picture
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(newTheme))
+    })
   }
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      onClick={switchTheme}
+      aria-label={t('change_theme')}
       className={cn(PIXEL_BUTTON, className)}
     >
-      {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+      {/* Both icons are in the page, the theme decides which one is visible */}
+      <Sun size={20} aria-hidden="true" className="hidden dark:block" />
+      <Moon size={20} aria-hidden="true" className="dark:hidden" />
     </button>
   )
 }

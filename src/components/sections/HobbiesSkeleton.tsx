@@ -1,21 +1,16 @@
-import Section from '../layout/Section'
 import Card from '../ui/Card'
-import SectionTitle from '../ui/SectionTitle'
 import { GAME_SLIDE } from '../ui/styles'
-import { useTranslations } from 'next-intl'
+import HobbiesLayout from './HobbiesLayout'
+
+const EMPTY_CARDS = [1, 2, 3, 4, 5]
 
 export default function HobbiesSkeleton() {
-  const t = useTranslations('hobbies')
-
   return (
-    <Section id="hobbies" className="reveal">
-      <SectionTitle>
-        {t('title')} <span className="text-2xl text-muted-foreground">/ {t('games')}</span>
-      </SectionTitle>
+    <HobbiesLayout>
       {/* Same widths as the real covers, so nothing moves when they arrive */}
       <div className="-mx-2.5 -my-2 flex overflow-hidden">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className={GAME_SLIDE}>
+        {EMPTY_CARDS.map((card) => (
+          <div key={card} className={GAME_SLIDE}>
             <Card className="gap-0 p-0">
               <div className="aspect-3/4 animate-pulse bg-muted motion-reduce:animate-none" />
               <div className="p-2.5">
@@ -25,6 +20,6 @@ export default function HobbiesSkeleton() {
           </div>
         ))}
       </div>
-    </Section>
+    </HobbiesLayout>
   )
 }
